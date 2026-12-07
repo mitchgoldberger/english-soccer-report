@@ -22,6 +22,48 @@ RED, BLACK, GOLD = "#DA291C", "#111111", "#FBE122"
 ZONE_COLOR = {"cl": "#1A7F37", "up": "#1A7F37", "playoff": "#D4A106", "down": "#C8102E"}
 ZONE_TINT = {"cl": "#EAF6EC", "up": "#EAF6EC", "playoff": "#FFF7D6", "down": "#FDECEE"}
 E = lambda s: html.escape(str(s))
+
+# Shorter names for narrow phone screens (the full name shows on wider screens).
+SHORT = {
+    "Manchester United": "Man Utd", "Manchester City": "Man City", "Tottenham Hotspur": "Spurs",
+    "Brighton & Hove Albion": "Brighton", "Wolverhampton Wanderers": "Wolves", "Nottingham Forest": "Nott'm Forest",
+    "AFC Bournemouth": "Bournemouth", "Newcastle United": "Newcastle", "West Ham United": "West Ham",
+    "Crystal Palace": "Palace", "Sheffield Wednesday": "Sheff Wed", "Sheffield United": "Sheff Utd",
+    "West Bromwich Albion": "West Brom", "Queens Park Rangers": "QPR", "Blackburn Rovers": "Blackburn",
+    "Preston North End": "Preston", "Bristol City": "Bristol C", "Bristol Rovers": "Bristol R",
+    "Huddersfield Town": "Huddersfield", "Peterborough United": "Peterborough", "Wycombe Wanderers": "Wycombe",
+    "Bolton Wanderers": "Bolton", "Milton Keynes Dons": "MK Dons", "Cambridge United": "Cambridge",
+    "Northampton Town": "Northampton", "Shrewsbury Town": "Shrewsbury", "Wigan Athletic": "Wigan",
+    "Charlton Athletic": "Charlton", "Plymouth Argyle": "Plymouth", "Leyton Orient": "Orient",
+    "Accrington Stanley": "Accrington", "Doncaster Rovers": "Doncaster", "Tranmere Rovers": "Tranmere",
+    "Forest Green Rovers": "Forest Green", "Cheltenham Town": "Cheltenham", "Harrogate Town": "Harrogate",
+    "Crawley Town": "Crawley", "Colchester United": "Colchester", "Gillingham": "Gillingham",
+    "Barrow AFC": "Barrow", "Fleetwood Town": "Fleetwood", "Swindon Town": "Swindon", "Salford City": "Salford",
+    "Stockport County": "Stockport", "Burton Albion": "Burton", "Rotherham United": "Rotherham",
+    "Mansfield Town": "Mansfield", "Lincoln City": "Lincoln", "Exeter City": "Exeter", "Oxford United": "Oxford",
+    "Leicester City": "Leicester", "Coventry City": "Coventry", "Ipswich Town": "Ipswich", "Hull City": "Hull",
+    "Norwich City": "Norwich", "Stoke City": "Stoke", "Swansea City": "Swansea", "Cardiff City": "Cardiff",
+    "Birmingham City": "Birmingham", "Derby County": "Derby", "Luton Town": "Luton", "Leeds United": "Leeds",
+    "Aston Villa": "Villa", "Notts County": "Notts Co", "Grimsby Town": "Grimsby", "Carlisle United": "Carlisle",
+    "Port Vale": "Port Vale", "Bradford City": "Bradford", "Chesterfield": "Chesterfield",
+}
+
+
+def short_name(name: str) -> str:
+    if name in SHORT:
+        return SHORT[name]
+    for suffix in (" FC", " AFC", " Town", " City", " United", " Athletic", " Rovers", " Wanderers", " Albion"):
+        if len(name) > 13 and name.endswith(suffix):
+            return name[: -len(suffix)]
+    return name
+
+
+def tn(name: str) -> str:
+    """Team name: full on wide screens, short on phones."""
+    sn = short_name(name)
+    if sn == name:
+        return E(name)
+    return f'<span class="nm-full">{E(name)}</span><span class="nm-short">{E(sn)}</span>'
 CACHE_TTL = 30 * 60  # data is re-fetched at most every 30 minutes
 
 # ------------------------------------------------------------------ styling
@@ -105,9 +147,50 @@ tr.mu td.l {{ color: {RED}; }}
 .section-title {{ font-size: 1.05rem; font-weight: 800; margin: 10px 0 10px; padding-left: 10px; border-left: 5px solid {RED}; }}
 table.lt.compact {{ box-shadow: none; border: 1px solid #eee; font-size: .82rem; }}
 table.lt td.gap {{ color: #aaa; padding: 2px; font-size: .7rem; }}
+.nm-short {{ display: none; }}
+.tw {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
+.fx .time .ct {{ color: #666; font-weight: 500; font-size: .78rem; }}
+.mufeature .fx .time .ct {{ color: #f3f3f3; }}
+.stats {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }}
+.stat {{ background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #ececec; border-top: 4px solid {RED}; }}
+.stat .k {{ font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; color: #666; font-weight: 700; }}
+.stat .v {{ font-size: 1.6rem; font-weight: 800; color: {BLACK}; margin-top: 2px; }}
 @media (max-width: 900px) {{ .mu-grid {{ grid-template-columns: 1fr; }} .feature h2 {{ font-size: 1.5rem; }} .feature {{ min-height: 260px; }} }}
-@media (max-width: 640px) {{ .hero h1 {{ font-size: 1.6rem; }} .hero .meta {{ justify-content: center; }} .big {{ font-size: 1.7rem; }} .fx .mid {{ width: 80px; }}
-  table.lt {{ font-size: .78rem; }} .hide-sm {{ display: none; }} }}
+@media (max-width: 640px) {{
+  .block-container {{ padding: .6rem .7rem 2rem .7rem !important; }}
+  .hero {{ padding: 16px 14px 10px; border-radius: 14px; margin-bottom: 12px; }}
+  .hero h1 {{ font-size: 1.55rem; margin: 8px 0 6px; }}
+  .hero .sub {{ font-size: .85rem; margin: 6px 0 8px; }}
+  .hero .meta {{ justify-content: center; font-size: .72rem; letter-spacing: .8px; }}
+  .hide-sm {{ display: none !important; }}
+  .nm-full {{ display: none; }} .nm-short {{ display: inline; }}
+  .card {{ padding: 12px 12px; border-radius: 12px; margin-bottom: 10px; }}
+  .card.headlines {{ min-height: 0; }}
+  .feature {{ min-height: 0; padding: 18px 16px; border-radius: 14px; }}
+  .feature h2 {{ font-size: 1.3rem; margin: 8px 0 6px; }}
+  .feature p {{ font-size: .9rem; }}
+  .mufeature {{ padding: 14px 12px; border-radius: 14px; border-left-width: 6px; }}
+  .mu-title {{ font-size: 1.1rem; }}
+  .mu-grid {{ gap: 10px; }} .mu-grid > div {{ padding: 10px 12px; }}
+  .big {{ font-size: 1.7rem; }}
+  .stats {{ grid-template-columns: 1fr 1fr; gap: 8px; }}
+  .stat .v {{ font-size: 1.3rem; }}
+  table.lt {{ font-size: .8rem; }}
+  table.lt th {{ padding: 7px 4px; font-size: .68rem; }}
+  table.lt td {{ padding: 7px 4px; }}
+  table.lt td.pos {{ width: 30px; }}
+  table.lt img {{ width: 16px; height: 16px; margin-right: 5px; }}
+  .fx {{ padding: 8px 0; gap: 6px; }}
+  .fx .t {{ font-size: .86rem; min-width: 0; }}
+  .fx .mid {{ width: 72px; flex: 0 0 72px; }}
+  .fx .time {{ font-size: .74rem; }} .fx .time .ct {{ font-size: .7rem; }}
+  .score {{ font-size: 1.05rem; }}
+  .scorers {{ font-size: .7rem; }}
+  .legend span {{ margin-right: 10px; font-size: .74rem; }}
+  .section-title {{ font-size: .98rem; }}
+  .stTabs [data-baseweb="tab-list"] {{ overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }}
+  .stTabs [data-baseweb="tab"] {{ padding: 10px 14px; min-height: 44px; font-size: .9rem; white-space: nowrap; flex: 0 0 auto; }}
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -173,15 +256,15 @@ def table_html(lg: espn.League, rows: list, highlight: set[int] | None = None, c
         ded = f' <span class="muted">(-{r.deduction} pts)</span>' if r.deduction else ""
         if compact:
             body.append(f'<tr{cls} style="{style}"><td class="pos" style="{bar}">{r.pos}</td>'
-                        f'<td class="l">{logo}{E(r.team)}</td><td>{r.played}</td><td>{r.gd:+d}</td><td class="pts">{r.pts}</td></tr>')
+                        f'<td class="l">{logo}{tn(r.team)}</td><td>{r.played}</td><td>{r.gd:+d}</td><td class="pts">{r.pts}</td></tr>')
             continue
         body.append(
             f'<tr{cls} style="{style}"><td class="pos" style="{bar}">{r.pos}</td>'
-            f'<td class="l">{logo}{E(r.team)}{ded}</td><td>{r.played}</td><td class="hide-sm">{r.won}</td>'
+            f'<td class="l">{logo}{tn(r.team)}{ded}</td><td>{r.played}</td><td class="hide-sm">{r.won}</td>'
             f'<td class="hide-sm">{r.drawn}</td><td class="hide-sm">{r.lost}</td><td class="hide-sm">{r.gf}</td>'
             f'<td class="hide-sm">{r.ga}</td><td>{r.gd:+d}</td><td class="pts">{r.pts}</td>'
             f'<td class="hide-sm">{form_html(r.form)}</td></tr>')
-    return f'<table class="lt{" compact" if compact else ""}">{head}{"".join(body)}</table>'
+    return f'<div class="tw"><table class="lt{" compact" if compact else ""}">{head}{"".join(body)}</table></div>'
 
 
 def legend_html(lg: espn.League) -> str:
@@ -192,13 +275,14 @@ def legend_html(lg: espn.League) -> str:
 
 def match_line(m: espn.Match, show_scorers: bool = True) -> str:
     if m.home_score is None:
-        mid = f'<span class="time">{E(espn.time_uk_ct(m.when))}</span>'
+        uk, ct = espn.time_uk_ct(m.when).split(" · ")
+        mid = f'<span class="time">{E(uk)}<br><span class="ct">{E(ct)}</span></span>'
     else:
         live = "" if m.finished else f'<div class="muted">{E(m.detail)}</div>'
         mid = f'<span class="score">{m.home_score} - {m.away_score}</span>{live}'
     hs = f'<div class="scorers">{E(m.scorers("home"))}</div>' if show_scorers and m.goals else ""
     as_ = f'<div class="scorers">{E(m.scorers("away"))}</div>' if show_scorers and m.goals else ""
-    b = lambda t: f"<b>{E(t)}</b>" if t == MAN_UTD else E(t)
+    b = lambda t: f"<b>{tn(t)}</b>" if t == MAN_UTD else tn(t)
     return (f'<div class="fx"><div class="t r">{b(m.home)}{hs}</div><div class="mid">{mid}</div>'
             f'<div class="t">{b(m.away)}{as_}</div></div>')
 
@@ -272,7 +356,7 @@ html_(f"""<div class="hero"><div class="rule"></div>
 <h1>The English Soccer Daily Report</h1>
 <div class="rule"></div>
 <div class="sub">Prepared expressly for Sir Thomas White</div>
-<div class="meta"><span>{E(now_ct.strftime('%A, %B %-d, %Y'))}</span><span>Premier League · Championship · League One · League Two</span></div></div>""")
+<div class="meta"><span>{E(now_ct.strftime('%A, %B %-d, %Y'))}</span><span class="hide-sm">Premier League · Championship · League One · League Two</span></div></div>""")
 
 c1, c2 = st.columns([6, 1])
 with c2:
@@ -374,14 +458,14 @@ with tabs[1]:
         r = next(x for x in rows if x.team == MAN_UTD)
         down = [z for z in mu_lg.zones if z.kind == "down"][0]
         safe = rows[down.start - 2]
-        m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Position", f"{r.pos} of {len(rows)}")
-        m2.metric("Points", r.pts, help=f"From {r.played} games: W{r.won} D{r.drawn} L{r.lost}")
         if r.pos >= down.start:
-            m3.metric("Gap to safety", f"{safe.pts - r.pts} pts", help=f"{safe.team} are {safe.pos}th")
+            third = ("Gap to safety", f"{safe.pts - r.pts} pts")
         else:
-            m3.metric("Above the drop", f"{r.pts - rows[down.start - 1].pts} pts")
-        m4.metric("Goal difference", f"{r.gd:+d}")
+            third = ("Above the drop", f"{r.pts - rows[down.start - 1].pts} pts")
+        stats = [("Position", f"{r.pos} of {len(rows)}"), ("Points", f"{r.pts}"), third, ("Goal difference", f"{r.gd:+d}")]
+        html_('<div class="stats">' + "".join(f'<div class="stat"><div class="k">{E(k)}</div><div class="v">{E(v)}</div></div>'
+                                              for k, v in stats)
+              + f'</div><div class="muted" style="margin:-6px 0 12px">From {r.played} games: W{r.won} D{r.drawn} L{r.lost}</div>')
 
         left, right = st.columns([3, 2])
         with left:
@@ -437,9 +521,9 @@ for tab, lg in zip(tabs[2:], LEAGUES):
             html_(matches_by_day(d["upcoming"], False))
         with t_sc:
             if d["scorers"]:
-                rows_html = "".join(f'<tr><td class="pos">{i}</td><td class="l"><b>{E(n)}</b></td><td class="l">{E(t)}</td>'
+                rows_html = "".join(f'<tr><td class="pos">{i}</td><td class="l"><b>{E(n)}</b></td><td class="l">{tn(t)}</td>'
                                     f'<td class="pts">{g}</td></tr>' for i, (n, t, g) in enumerate(d["scorers"], 1))
-                html_(f'<table class="lt"><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th>Goals</th></tr>{rows_html}</table>')
+                html_(f'<div class="tw"><table class="lt"><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th>Goals</th></tr>{rows_html}</table></div>')
             else:
                 st.info("Top scorers aren't available right now.")
         with t_news:
