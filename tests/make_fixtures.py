@@ -1,10 +1,10 @@
-"""Builds a folder of fake ESPN replies from ../../data.json, so the app can be
+"""Builds a folder of fake ESPN replies from tests/sample_data.json, so the app can be
 run and tested offline:  ESDR_FIXTURES=tests/fixtures streamlit run streamlit_app.py"""
 import json, re, sys, zlib
 from datetime import datetime, timedelta
 from pathlib import Path
 
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "data.json"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "sample_data.json"
 OUT = Path(__file__).parent / "fixtures"
 CODES = {"pl": "eng.1", "ch": "eng.2", "l1": "eng.3", "l2": "eng.4"}
 

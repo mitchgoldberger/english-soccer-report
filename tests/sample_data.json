@@ -1,0 +1,1958 @@
+{
+ "updated": "2026-12-07T02:30:00Z",
+ "dataThrough": "Sunday 6 December 2026",
+ "preparedFor": "Sir Thomas White",
+ "summary": {
+  "headline": "Arsenal stay four clear, the Championship has three teams on 38, and Sunderland's derby win tightens the Premier League drop fight.",
+  "items": [
+   {
+    "league": "pl",
+    "title": "Premier League",
+    "text": "Arsenal drew 1-1 at Tottenham (Gabriel's 74th-minute header cancelled out Kudus) for a fourth league draw in a row, but Manchester City also dropped points, held 1-1 at Brentford by a late Thiago goal, so the gap at the top stays four. Chelsea beat Liverpool 3-0 and Hull won 2-0 at Bournemouth to climb to ninth. At the bottom, Sunderland won the Tyne-Wear derby 1-0 at ten-man Newcastle to draw level on 12 points with 17th-placed Ipswich; only goal difference keeps them in the bottom three. Manchester United beat Coventry 3-1 but stay 19th, and Crystal Palace are bottom on 8 after a 3-3 draw at Villa."
+   },
+   {
+    "league": "ch",
+    "title": "Championship",
+    "text": "Wolves, West Brom and Stoke are all on 38 points, separated only by goal difference, with Middlesbrough two behind after a late equaliser saved a 1-1 draw with bottom side Derby. Wolves beat Southampton 4-1, Stoke edged QPR 1-0, West Brom won 2-0 at Portsmouth, and Swansea won 4-2 at Bristol City to strengthen their play-off spot. Southampton (four-point deduction) and QPR still hold the last two play-off places. Derby, Preston and Burnley fill the bottom three, with Burnley and Preston drawing 1-1 on Sunday; Watford and Lincoln are one point above the line. Busy midweek: West Brom host Cardiff and QPR host Wolves on Tuesday."
+   },
+   {
+    "league": "l1",
+    "title": "League One",
+    "text": "A quiet league weekend because of the FA Cup. The only League One game saw Oxford held 1-1 at Peterborough, leaving them a point behind Stockport and Huddersfield, who are level on 35 with Huddersfield holding a game in hand. Barnsley are adrift at the bottom on 10, and Blackpool, Peterborough and Bromley are stuck together on 14 in the other relegation places, two points behind Doncaster and Notts County."
+   },
+   {
+    "league": "l2",
+    "title": "League Two",
+    "text": "Tranmere beat Salford 2-1, which stopped Salford pulling clear; Salford and Barnet are level on 33, with Barnet a game in hand, and Chesterfield third on 31 in the last automatic spot. Crawley won 2-0 at Walsall to climb out of the bottom two, leaving Oldham and Rotherham in the drop places, though Rotherham have a game in hand."
+   }
+  ],
+  "watch": [
+   "Tue 8 Dec: QPR v Wolves and West Brom v Cardiff in the Championship top-three race",
+   "Sat 12 Dec: Manchester City v Chelsea, and Stoke v West Brom in the Championship",
+   "Sun 13 Dec: Crystal Palace v Manchester United, bottom against 19th"
+  ],
+  "managers": [
+   "Manchester United: Michael Carrick was sacked in November and Mauricio Pochettino has taken over.",
+   "West Ham United: Scott Parker took charge in early November; his first win came against Stoke on 28 November.",
+   "Blackburn Rovers: Tony Mowbray stepped back from the head coach role in November for health reasons.",
+   "Bromley: parted with long-serving manager Andy Woodman in October."
+  ],
+  "injuries": [
+   "Jarrod Bowen (West Ham): calf strain, out for the foreseeable future.",
+   "Leny Yoro (Manchester United): injured in a warm-up that manager Mauricio Pochettino says was rushed by fan protests; he has asked the league for a review.",
+   "Craig MacGillivray (MK Dons goalkeeper): suspected fractured cheekbone.",
+   "Sam Smith (Wrexham striker): out for the rest of the season."
+  ]
+ },
+ "leagues": [
+  {
+   "id": "pl",
+   "name": "Premier League",
+   "short": "Premier League",
+   "zones": [
+    {
+     "from": 1,
+     "to": 4,
+     "kind": "up",
+     "label": "Champions League places"
+    },
+    {
+     "from": 18,
+     "to": 20,
+     "kind": "down",
+     "label": "Relegation to the Championship"
+    }
+   ],
+   "note": "Top four qualify for the Champions League. Bottom three are relegated.",
+   "table": [
+    [
+     "Arsenal",
+     14,
+     9,
+     4,
+     1,
+     21,
+     11,
+     31
+    ],
+    [
+     "Manchester City",
+     14,
+     8,
+     3,
+     3,
+     27,
+     17,
+     27
+    ],
+    [
+     "Liverpool",
+     14,
+     7,
+     4,
+     3,
+     21,
+     15,
+     25
+    ],
+    [
+     "Brighton & Hove Albion",
+     14,
+     7,
+     3,
+     4,
+     26,
+     10,
+     24
+    ],
+    [
+     "Leeds United",
+     14,
+     6,
+     5,
+     3,
+     19,
+     12,
+     23
+    ],
+    [
+     "Brentford",
+     14,
+     5,
+     7,
+     2,
+     26,
+     13,
+     22
+    ],
+    [
+     "Chelsea",
+     14,
+     7,
+     1,
+     6,
+     27,
+     24,
+     22
+    ],
+    [
+     "AFC Bournemouth",
+     14,
+     6,
+     4,
+     4,
+     20,
+     17,
+     22
+    ],
+    [
+     "Hull City",
+     14,
+     5,
+     6,
+     3,
+     19,
+     14,
+     21
+    ],
+    [
+     "Tottenham Hotspur",
+     14,
+     5,
+     5,
+     4,
+     16,
+     13,
+     20
+    ],
+    [
+     "Aston Villa",
+     14,
+     4,
+     7,
+     3,
+     21,
+     23,
+     19
+    ],
+    [
+     "Newcastle United",
+     14,
+     5,
+     4,
+     5,
+     18,
+     20,
+     19
+    ],
+    [
+     "Everton",
+     14,
+     4,
+     6,
+     4,
+     16,
+     19,
+     18
+    ],
+    [
+     "Coventry City",
+     14,
+     5,
+     0,
+     9,
+     16,
+     27,
+     15
+    ],
+    [
+     "Nottingham Forest",
+     14,
+     3,
+     5,
+     6,
+     13,
+     18,
+     14
+    ],
+    [
+     "Fulham",
+     14,
+     2,
+     7,
+     5,
+     15,
+     18,
+     13
+    ],
+    [
+     "Ipswich Town",
+     14,
+     3,
+     3,
+     8,
+     18,
+     28,
+     12
+    ],
+    [
+     "Sunderland",
+     14,
+     3,
+     3,
+     8,
+     10,
+     21,
+     12
+    ],
+    [
+     "Manchester United",
+     14,
+     2,
+     5,
+     7,
+     18,
+     30,
+     11
+    ],
+    [
+     "Crystal Palace",
+     14,
+     2,
+     2,
+     10,
+     18,
+     35,
+     8
+    ]
+   ],
+   "results": [
+    [
+     "2026-12-06T16:30:00Z",
+     "Tottenham Hotspur",
+     1,
+     1,
+     "Arsenal",
+     "Kudus 37'; Gabriel 74'"
+    ],
+    [
+     "2026-12-06T14:00:00Z",
+     "Everton",
+     2,
+     2,
+     "Fulham",
+     "Barry 19', Dewsbury-Hall 68'; Larsson 22', Tete 82'"
+    ],
+    [
+     "2026-12-06T14:00:00Z",
+     "Newcastle United",
+     0,
+     1,
+     "Sunderland",
+     "Hume 45+5' (pen)"
+    ],
+    [
+     "2026-12-05T20:00:00Z",
+     "Brentford",
+     1,
+     1,
+     "Manchester City",
+     "Thiago 88'; Haaland 45' (pen)"
+    ],
+    [
+     "2026-12-05T17:30:00Z",
+     "Nottingham Forest",
+     0,
+     0,
+     "Brighton & Hove Albion",
+     ""
+    ],
+    [
+     "2026-12-05T16:35:00Z",
+     "Manchester United",
+     3,
+     1,
+     "Coventry City",
+     "Cunha 8', 10', Fernandes 30'; Rudoni 53' (pen)"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "AFC Bournemouth",
+     0,
+     2,
+     "Hull City",
+     "Gourna-Douath 29', Belloumi 67'"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Aston Villa",
+     3,
+     3,
+     "Crystal Palace",
+     "Alysson 79', Madjo 84', Mbaye 90+5'; Mateta 13', 42', Pino 35'"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Leeds United",
+     2,
+     1,
+     "Ipswich Town",
+     "Calvert-Lewin 4', 90+1'; Florentino 68'"
+    ],
+    [
+     "2026-12-05T12:30:00Z",
+     "Chelsea",
+     3,
+     0,
+     "Liverpool",
+     "Caicedo 17', Emegha 82', Estevao 87'"
+    ]
+   ],
+   "fixtures": [
+    [
+     "2026-12-12T15:00:00Z",
+     "Fulham",
+     "Brentford"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Ipswich Town",
+     "Newcastle United"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Liverpool",
+     "Leeds United"
+    ],
+    [
+     "2026-12-12T17:30:00Z",
+     "Manchester City",
+     "Chelsea"
+    ],
+    [
+     "2026-12-13T14:00:00Z",
+     "Arsenal",
+     "AFC Bournemouth"
+    ],
+    [
+     "2026-12-13T14:00:00Z",
+     "Brighton & Hove Albion",
+     "Everton"
+    ],
+    [
+     "2026-12-13T14:00:00Z",
+     "Sunderland",
+     "Nottingham Forest"
+    ],
+    [
+     "2026-12-13T16:30:00Z",
+     "Coventry City",
+     "Aston Villa"
+    ],
+    [
+     "2026-12-13T19:00:00Z",
+     "Crystal Palace",
+     "Manchester United"
+    ],
+    [
+     "2026-12-14T20:00:00Z",
+     "Hull City",
+     "Tottenham Hotspur"
+    ]
+   ],
+   "news": [
+    [
+     "2026-12-06",
+     "Arsenal go four points clear despite a fourth straight league draw, held 1-1 at Tottenham."
+    ],
+    [
+     "2026-12-06",
+     "Sunderland beat ten-man Newcastle 1-0 in the Tyne-Wear derby; Newcastle coach Matthias Jaissle criticised the refereeing."
+    ],
+    [
+     "2026-12-06",
+     "The Premier League's full 958-page report on Manchester City's financial breaches was published, with new detail on how the club misled the commission."
+    ],
+    [
+     "2026-12-06",
+     "Mikel Arteta says next week's Champions League tie with Real Madrid is the best way for Arsenal to break their run of draws."
+    ],
+    [
+     "2026-12-06",
+     "Mauricio Pochettino blamed a warm-up rushed by fan protests for Leny Yoro's injury and asked the league for a review."
+    ],
+    [
+     "2026-12-06",
+     "Transfer talk: Phil Foden's future at Manchester City looks uncertain."
+    ]
+   ],
+   "scorers": [
+    [
+     "Erling Haaland",
+     "Manchester City",
+     12
+    ],
+    [
+     "Dominic Calvert-Lewin",
+     "Leeds United",
+     7
+    ],
+    [
+     "Alexander Isak",
+     "Liverpool",
+     7
+    ],
+    [
+     "Evanilson",
+     "AFC Bournemouth",
+     6
+    ],
+    [
+     "Marcus Tavernier",
+     "AFC Bournemouth",
+     6
+    ],
+    [
+     "Harvey Barnes",
+     "Newcastle United",
+     6
+    ],
+    [
+     "Oliver McBurnie",
+     "Hull City",
+     6
+    ],
+    [
+     "Thierno Barry",
+     "Everton",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "ch",
+   "name": "EFL Championship",
+   "short": "Championship",
+   "zones": [
+    {
+     "from": 1,
+     "to": 2,
+     "kind": "up",
+     "label": "Automatic promotion"
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "kind": "playoff",
+     "label": "Play-offs (expanded to six teams this season)"
+    },
+    {
+     "from": 22,
+     "to": 24,
+     "kind": "down",
+     "label": "Relegation to League One"
+    }
+   ],
+   "note": "Top two go up. Third to eighth go into the play-offs. Bottom three go down. Southampton have a four-point deduction.",
+   "table": [
+    [
+     "Wolverhampton Wanderers",
+     19,
+     11,
+     5,
+     3,
+     35,
+     20,
+     38
+    ],
+    [
+     "West Bromwich Albion",
+     19,
+     11,
+     5,
+     3,
+     31,
+     18,
+     38
+    ],
+    [
+     "Stoke City",
+     19,
+     12,
+     2,
+     5,
+     28,
+     20,
+     38
+    ],
+    [
+     "Middlesbrough",
+     19,
+     10,
+     6,
+     3,
+     35,
+     23,
+     36
+    ],
+    [
+     "Swansea City",
+     19,
+     10,
+     3,
+     6,
+     32,
+     24,
+     33
+    ],
+    [
+     "Birmingham City",
+     19,
+     9,
+     5,
+     5,
+     33,
+     21,
+     32
+    ],
+    [
+     "Southampton",
+     19,
+     10,
+     5,
+     4,
+     35,
+     20,
+     31,
+     "-4 pts"
+    ],
+    [
+     "Queens Park Rangers",
+     19,
+     7,
+     8,
+     4,
+     27,
+     21,
+     29
+    ],
+    [
+     "West Ham United",
+     19,
+     7,
+     7,
+     5,
+     40,
+     26,
+     28
+    ],
+    [
+     "Sheffield United",
+     19,
+     7,
+     7,
+     5,
+     28,
+     22,
+     28
+    ],
+    [
+     "Blackburn Rovers",
+     19,
+     8,
+     4,
+     7,
+     27,
+     28,
+     28
+    ],
+    [
+     "Norwich City",
+     19,
+     8,
+     3,
+     8,
+     37,
+     28,
+     27
+    ],
+    [
+     "Wrexham",
+     19,
+     6,
+     8,
+     5,
+     22,
+     22,
+     26
+    ],
+    [
+     "Portsmouth",
+     19,
+     7,
+     5,
+     7,
+     22,
+     22,
+     26
+    ],
+    [
+     "Bolton Wanderers",
+     19,
+     7,
+     3,
+     9,
+     29,
+     36,
+     24
+    ],
+    [
+     "Charlton Athletic",
+     19,
+     6,
+     5,
+     8,
+     20,
+     27,
+     23
+    ],
+    [
+     "Millwall",
+     19,
+     6,
+     3,
+     10,
+     26,
+     32,
+     21
+    ],
+    [
+     "Cardiff City",
+     19,
+     5,
+     6,
+     8,
+     31,
+     38,
+     21
+    ],
+    [
+     "Bristol City",
+     19,
+     5,
+     4,
+     10,
+     19,
+     32,
+     19
+    ],
+    [
+     "Watford",
+     19,
+     4,
+     4,
+     11,
+     14,
+     30,
+     16
+    ],
+    [
+     "Lincoln City",
+     19,
+     4,
+     4,
+     11,
+     17,
+     34,
+     16
+    ],
+    [
+     "Burnley",
+     19,
+     2,
+     9,
+     8,
+     26,
+     36,
+     15
+    ],
+    [
+     "Preston North End",
+     19,
+     3,
+     5,
+     11,
+     20,
+     33,
+     14
+    ],
+    [
+     "Derby County",
+     19,
+     2,
+     6,
+     11,
+     15,
+     36,
+     12
+    ]
+   ],
+   "results": [
+    [
+     "2026-12-06T12:00:00Z",
+     "Burnley",
+     1,
+     1,
+     "Preston North End",
+     "Hatate 17'; Devine 66' (pen)"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Wolverhampton Wanderers",
+     4,
+     1,
+     "Southampton",
+     "Stephens 15' (og), Mane 24', Armstrong 46', Lopez 54'; Azaz 90'"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Stoke City",
+     1,
+     0,
+     "Queens Park Rangers",
+     ""
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Portsmouth",
+     0,
+     2,
+     "West Bromwich Albion",
+     ""
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Cardiff City",
+     3,
+     2,
+     "Lincoln City",
+     "Moylan 11', 40', Colwill 43'; Hackett-Fairchild 60', 63'"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Charlton Athletic",
+     2,
+     1,
+     "Birmingham City",
+     "Grant 37', Bindon 47'; Laird 31'"
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Norwich City",
+     1,
+     1,
+     "Wrexham",
+     "McConville 73'; O'Brien 61'"
+    ],
+    [
+     "2026-12-05T12:30:00Z",
+     "Bolton Wanderers",
+     3,
+     1,
+     "Blackburn Rovers",
+     "Iling-Junior 25', Rodrigues 28', Forino Joseph 42'; Cantwell 53'"
+    ],
+    [
+     "2026-12-05T12:30:00Z",
+     "Bristol City",
+     2,
+     4,
+     "Swansea City",
+     "Wallace 17', Cardines 62'; Eom 4', 64', Widell 39', Vipotnik 49'"
+    ],
+    [
+     "2026-12-05T12:30:00Z",
+     "Middlesbrough",
+     1,
+     1,
+     "Derby County",
+     "Lankshear 88'; Brewster 3'"
+    ],
+    [
+     "2026-12-05T12:30:00Z",
+     "Watford",
+     1,
+     2,
+     "Millwall",
+     "Bove 16'; Coburn 55', 65' (pen)"
+    ],
+    [
+     "2026-12-04T20:00:00Z",
+     "Sheffield United",
+     1,
+     1,
+     "West Ham United",
+     ""
+    ]
+   ],
+   "fixtures": [
+    [
+     "2026-12-08T19:45:00Z",
+     "Blackburn Rovers",
+     "Norwich City"
+    ],
+    [
+     "2026-12-08T19:45:00Z",
+     "Millwall",
+     "Sheffield United"
+    ],
+    [
+     "2026-12-08T19:45:00Z",
+     "Queens Park Rangers",
+     "Wolverhampton Wanderers"
+    ],
+    [
+     "2026-12-08T19:45:00Z",
+     "Swansea City",
+     "Bolton Wanderers"
+    ],
+    [
+     "2026-12-08T19:45:00Z",
+     "West Bromwich Albion",
+     "Cardiff City"
+    ],
+    [
+     "2026-12-08T19:45:00Z",
+     "Wrexham",
+     "Charlton Athletic"
+    ],
+    [
+     "2026-12-08T20:00:00Z",
+     "Birmingham City",
+     "Watford"
+    ],
+    [
+     "2026-12-08T20:00:00Z",
+     "West Ham United",
+     "Middlesbrough"
+    ],
+    [
+     "2026-12-09T19:45:00Z",
+     "Derby County",
+     "Bristol City"
+    ],
+    [
+     "2026-12-09T19:45:00Z",
+     "Lincoln City",
+     "Stoke City"
+    ],
+    [
+     "2026-12-09T19:45:00Z",
+     "Preston North End",
+     "Portsmouth"
+    ],
+    [
+     "2026-12-09T20:00:00Z",
+     "Southampton",
+     "Burnley"
+    ],
+    [
+     "2026-12-12T12:30:00Z",
+     "Preston North End",
+     "Middlesbrough"
+    ],
+    [
+     "2026-12-12T12:30:00Z",
+     "Queens Park Rangers",
+     "Watford"
+    ],
+    [
+     "2026-12-12T12:30:00Z",
+     "Stoke City",
+     "West Bromwich Albion"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Blackburn Rovers",
+     "Derby County"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Cardiff City",
+     "Southampton"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Charlton Athletic",
+     "Swansea City"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Portsmouth",
+     "Birmingham City"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Sheffield United",
+     "Burnley"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "West Ham United",
+     "Bristol City"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Wolverhampton Wanderers",
+     "Millwall"
+    ]
+   ],
+   "news": [
+    [
+     "2026-12-05",
+     "Norwich drew 1-1 with Wrexham, a third straight draw but an eighth game unbeaten."
+    ],
+    [
+     "2026-12-03",
+     "Hugh Jackman is reported to be close to investing in Norwich City."
+    ],
+    [
+     "2026-12-03",
+     "Cardiff's head coach condemned racist abuse aimed at Swansea defender Ben Cabango."
+    ],
+    [
+     "2026-12-02",
+     "West Ham captain Jarrod Bowen is out for the foreseeable future with a calf strain."
+    ],
+    [
+     "2026-12-02",
+     "Aaron Ramsdale says he is now fourth-choice goalkeeper at Southampton."
+    ],
+    [
+     "2026-11-25",
+     "Burnley set an English league record of 24 home games without a win."
+    ]
+   ],
+   "scorers": [
+    [
+     "Will Lankshear",
+     "Middlesbrough",
+     15
+    ],
+    [
+     "Jack Moylan",
+     "Cardiff City",
+     12
+    ],
+    [
+     "Andri Gudjohnsen",
+     "Blackburn Rovers",
+     11
+    ],
+    [
+     "Adam Armstrong",
+     "Wolverhampton Wanderers",
+     8
+    ],
+    [
+     "August Priske",
+     "Birmingham City",
+     8
+    ],
+    [
+     "Cyle Larin",
+     "Southampton",
+     8
+    ],
+    [
+     "Sam Dalby",
+     "Bolton Wanderers",
+     7
+    ],
+    [
+     "Jarrod Bowen",
+     "West Ham United",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "l1",
+   "name": "EFL League One",
+   "short": "League One",
+   "zones": [
+    {
+     "from": 1,
+     "to": 2,
+     "kind": "up",
+     "label": "Automatic promotion"
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "kind": "playoff",
+     "label": "Play-offs"
+    },
+    {
+     "from": 21,
+     "to": 24,
+     "kind": "down",
+     "label": "Relegation to League Two"
+    }
+   ],
+   "note": "Top two go up. Third to sixth go into the play-offs. Bottom four go down. Teams have played different numbers of games.",
+   "table": [
+    [
+     "Stockport County",
+     18,
+     11,
+     2,
+     5,
+     35,
+     17,
+     35
+    ],
+    [
+     "Huddersfield Town",
+     17,
+     10,
+     5,
+     2,
+     32,
+     15,
+     35
+    ],
+    [
+     "Oxford United",
+     17,
+     9,
+     7,
+     1,
+     31,
+     18,
+     34
+    ],
+    [
+     "Luton Town",
+     17,
+     9,
+     4,
+     4,
+     33,
+     24,
+     31
+    ],
+    [
+     "Bradford City",
+     17,
+     7,
+     7,
+     3,
+     18,
+     13,
+     28
+    ],
+    [
+     "Sheffield Wednesday",
+     18,
+     7,
+     6,
+     5,
+     29,
+     21,
+     27
+    ],
+    [
+     "Cambridge United",
+     17,
+     7,
+     6,
+     4,
+     26,
+     25,
+     27
+    ],
+    [
+     "Leyton Orient",
+     16,
+     8,
+     2,
+     6,
+     27,
+     17,
+     26
+    ],
+    [
+     "Leicester City",
+     17,
+     7,
+     5,
+     5,
+     25,
+     23,
+     26
+    ],
+    [
+     "Reading",
+     18,
+     7,
+     4,
+     7,
+     31,
+     22,
+     25
+    ],
+    [
+     "Plymouth Argyle",
+     18,
+     7,
+     4,
+     7,
+     24,
+     27,
+     25
+    ],
+    [
+     "Milton Keynes Dons",
+     17,
+     5,
+     9,
+     3,
+     30,
+     24,
+     24
+    ],
+    [
+     "Stevenage",
+     16,
+     5,
+     6,
+     5,
+     18,
+     14,
+     21
+    ],
+    [
+     "Wycombe Wanderers",
+     17,
+     4,
+     9,
+     4,
+     29,
+     32,
+     21
+    ],
+    [
+     "Burton Albion",
+     18,
+     5,
+     6,
+     7,
+     25,
+     30,
+     21
+    ],
+    [
+     "Mansfield Town",
+     16,
+     5,
+     5,
+     6,
+     21,
+     22,
+     20
+    ],
+    [
+     "AFC Wimbledon",
+     17,
+     5,
+     5,
+     7,
+     14,
+     26,
+     20
+    ],
+    [
+     "Wigan Athletic",
+     18,
+     5,
+     4,
+     9,
+     17,
+     26,
+     19
+    ],
+    [
+     "Notts County",
+     15,
+     3,
+     7,
+     5,
+     14,
+     16,
+     16
+    ],
+    [
+     "Doncaster Rovers",
+     16,
+     4,
+     4,
+     8,
+     20,
+     28,
+     16
+    ],
+    [
+     "Blackpool",
+     17,
+     3,
+     5,
+     9,
+     19,
+     27,
+     14
+    ],
+    [
+     "Peterborough United",
+     17,
+     3,
+     5,
+     9,
+     16,
+     28,
+     14
+    ],
+    [
+     "Bromley",
+     17,
+     3,
+     5,
+     9,
+     17,
+     39,
+     14
+    ],
+    [
+     "Barnsley",
+     17,
+     2,
+     4,
+     11,
+     16,
+     33,
+     10
+    ]
+   ],
+   "results": [
+    [
+     "2026-12-05T15:00:00Z",
+     "Peterborough United",
+     1,
+     1,
+     "Oxford United",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Huddersfield Town",
+     1,
+     0,
+     "Stevenage",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Mansfield Town",
+     0,
+     2,
+     "Stockport County",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Blackpool",
+     0,
+     2,
+     "Luton Town",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Cambridge United",
+     3,
+     0,
+     "Leicester City",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Leyton Orient",
+     2,
+     1,
+     "Peterborough United",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Barnsley",
+     2,
+     2,
+     "Wycombe Wanderers",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Bradford City",
+     1,
+     1,
+     "Milton Keynes Dons",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Burton Albion",
+     1,
+     1,
+     "Wigan Athletic",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Notts County",
+     1,
+     1,
+     "AFC Wimbledon",
+     ""
+    ]
+   ],
+   "fixtures": [
+    [
+     "2026-12-12T12:30:00Z",
+     "Burton Albion",
+     "Reading"
+    ],
+    [
+     "2026-12-12T12:30:00Z",
+     "Stevenage",
+     "Stockport County"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Bradford City",
+     "AFC Wimbledon"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Doncaster Rovers",
+     "Bromley"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Huddersfield Town",
+     "Leyton Orient"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Luton Town",
+     "Wigan Athletic"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Mansfield Town",
+     "Wycombe Wanderers"
+    ]
+   ],
+   "news": [
+    [
+     "2026-12-02",
+     "MK Dons goalkeeper Craig MacGillivray was stretchered off with a suspected fractured cheekbone in the draw at Bradford."
+    ],
+    [
+     "2026-12-01",
+     "The EFL is reported to be trialling manager challenges on referee decisions in the EFL Trophy."
+    ],
+    [
+     "2026-11-28",
+     "Peterborough lost a home derby to Cambridge for the first time since 1994, and Robbie Savage questioned his players' desire."
+    ],
+    [
+     "2026-11-10",
+     "The new football regulator will require EFL and National League clubs to hold financial reserves."
+    ]
+   ],
+   "scorers": [
+    [
+     "Aaron Collins",
+     "Milton Keynes Dons",
+     14
+    ],
+    [
+     "Nahki Wells",
+     "Luton Town",
+     12
+    ],
+    [
+     "Kyle Wootton",
+     "Stockport County",
+     11
+    ],
+    [
+     "Joseph Taylor",
+     "Huddersfield Town",
+     11
+    ],
+    [
+     "Jayden Wareham",
+     "Wycombe Wanderers",
+     9
+    ],
+    [
+     "Jack Marriott",
+     "Reading",
+     9
+    ]
+   ]
+  },
+  {
+   "id": "l2",
+   "name": "EFL League Two",
+   "short": "League Two",
+   "zones": [
+    {
+     "from": 1,
+     "to": 3,
+     "kind": "up",
+     "label": "Automatic promotion"
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "kind": "playoff",
+     "label": "Play-offs"
+    },
+    {
+     "from": 23,
+     "to": 24,
+     "kind": "down",
+     "label": "Relegation to the National League"
+    }
+   ],
+   "note": "Top three go up. Fourth to seventh go into the play-offs. Bottom two drop out of the Football League.",
+   "table": [
+    [
+     "Barnet",
+     17,
+     9,
+     6,
+     2,
+     34,
+     21,
+     33
+    ],
+    [
+     "Salford City",
+     18,
+     10,
+     3,
+     5,
+     29,
+     21,
+     33
+    ],
+    [
+     "Chesterfield",
+     18,
+     9,
+     4,
+     5,
+     33,
+     22,
+     31
+    ],
+    [
+     "Grimsby Town",
+     18,
+     8,
+     6,
+     4,
+     33,
+     22,
+     30
+    ],
+    [
+     "Tranmere Rovers",
+     18,
+     7,
+     7,
+     4,
+     26,
+     21,
+     28
+    ],
+    [
+     "Walsall",
+     17,
+     6,
+     9,
+     2,
+     26,
+     16,
+     27
+    ],
+    [
+     "York City",
+     18,
+     7,
+     6,
+     5,
+     30,
+     24,
+     27
+    ],
+    [
+     "Gillingham",
+     18,
+     7,
+     6,
+     5,
+     26,
+     25,
+     27
+    ],
+    [
+     "Crewe Alexandra",
+     18,
+     6,
+     9,
+     3,
+     26,
+     25,
+     27
+    ],
+    [
+     "Port Vale",
+     17,
+     7,
+     4,
+     6,
+     22,
+     21,
+     25
+    ],
+    [
+     "Exeter City",
+     18,
+     6,
+     6,
+     6,
+     13,
+     11,
+     24
+    ],
+    [
+     "Fleetwood Town",
+     18,
+     6,
+     6,
+     6,
+     22,
+     21,
+     24
+    ],
+    [
+     "Cheltenham Town",
+     18,
+     7,
+     3,
+     8,
+     27,
+     32,
+     24
+    ],
+    [
+     "Newport County",
+     18,
+     5,
+     8,
+     5,
+     28,
+     24,
+     23
+    ],
+    [
+     "Accrington Stanley",
+     18,
+     4,
+     9,
+     5,
+     27,
+     25,
+     21
+    ],
+    [
+     "Rochdale",
+     18,
+     6,
+     3,
+     9,
+     23,
+     32,
+     21
+    ],
+    [
+     "Shrewsbury Town",
+     18,
+     6,
+     3,
+     9,
+     22,
+     34,
+     21
+    ],
+    [
+     "Bristol Rovers",
+     18,
+     6,
+     2,
+     10,
+     21,
+     28,
+     20
+    ],
+    [
+     "Northampton Town",
+     18,
+     4,
+     7,
+     7,
+     14,
+     18,
+     19
+    ],
+    [
+     "Swindon Town",
+     18,
+     5,
+     4,
+     9,
+     16,
+     26,
+     19
+    ],
+    [
+     "Colchester United",
+     17,
+     4,
+     6,
+     7,
+     18,
+     24,
+     18
+    ],
+    [
+     "Crawley Town",
+     17,
+     4,
+     5,
+     8,
+     17,
+     25,
+     17
+    ],
+    [
+     "Oldham Athletic",
+     18,
+     4,
+     5,
+     9,
+     17,
+     27,
+     17
+    ],
+    [
+     "Rotherham United",
+     17,
+     3,
+     7,
+     7,
+     23,
+     28,
+     16
+    ]
+   ],
+   "results": [
+    [
+     "2026-12-05T15:00:00Z",
+     "Tranmere Rovers",
+     2,
+     1,
+     "Salford City",
+     ""
+    ],
+    [
+     "2026-12-05T15:00:00Z",
+     "Walsall",
+     0,
+     2,
+     "Crawley Town",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Accrington Stanley",
+     0,
+     2,
+     "Crewe Alexandra",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Barnet",
+     3,
+     0,
+     "Rotherham United",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Cheltenham Town",
+     1,
+     2,
+     "Rochdale",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Chesterfield",
+     1,
+     0,
+     "Exeter City",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Crawley Town",
+     0,
+     3,
+     "Port Vale",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Gillingham",
+     1,
+     0,
+     "Swindon Town",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Grimsby Town",
+     2,
+     1,
+     "Colchester United",
+     ""
+    ],
+    [
+     "2026-12-01T19:45:00Z",
+     "Newport County",
+     2,
+     2,
+     "Walsall",
+     ""
+    ]
+   ],
+   "fixtures": [
+    [
+     "2026-12-12T12:30:00Z",
+     "Chesterfield",
+     "Grimsby Town"
+    ],
+    [
+     "2026-12-12T12:30:00Z",
+     "Tranmere Rovers",
+     "York City"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Barnet",
+     "Northampton Town"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Bristol Rovers",
+     "Accrington Stanley"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Cheltenham Town",
+     "Crewe Alexandra"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Crawley Town",
+     "Newport County"
+    ],
+    [
+     "2026-12-12T15:00:00Z",
+     "Exeter City",
+     "Rochdale"
+    ]
+   ],
+   "news": [
+    [
+     "2026-12-02",
+     "Grimsby: a 10-year-old was removed from the ground after alleged racist abuse of a Colchester player, police say."
+    ],
+    [
+     "2026-12-01",
+     "The EFL is reported to be trialling manager challenges on referee decisions in the EFL Trophy."
+    ],
+    [
+     "2026-11-28",
+     "Barnet boss Dean Brennan publicly criticised one of his players after a 2-1 defeat at Rochdale."
+    ],
+    [
+     "2026-11-08",
+     "Seventh-tier Wimborne knocked League Two Crawley out of the FA Cup, 2-0."
+    ]
+   ],
+   "scorers": [
+    [
+     "Paul Mullin",
+     "Rotherham United",
+     10
+    ],
+    [
+     "Aaron Pressley",
+     "Walsall",
+     10
+    ],
+    [
+     "Kabongo Tshimanga",
+     "Barnet",
+     10
+    ],
+    [
+     "Aaron Drinan",
+     "Swindon Town",
+     9
+    ],
+    [
+     "Charlie McCann",
+     "Cheltenham Town",
+     9
+    ],
+    [
+     "Ollie Pearce",
+     "York City",
+     8
+    ],
+    [
+     "Ronan Hale",
+     "Gillingham",
+     8
+    ]
+   ]
+  }
+ ],
+ "featured": {
+  "title": "MANCHESTER UNITED",
+  "sections": [
+   [
+    "Where they stand",
+    "19th on 11 points from 14 games (won 2, drawn 5, lost 7, goal difference -12). One point behind Sunderland (18th) and Ipswich (17th, the first safe place), and three clear of bottom side Crystal Palace."
+   ],
+   [
+    "Last result",
+    "Sat 5 Dec: Manchester United 3-1 Coventry City (Cunha 8', 10', Fernandes 30'; Rudoni 53' pen). Three goals in the first half hour gave Mauricio Pochettino his first win in charge. Kick-off was heavily delayed after protesting fans blocked the team bus; police reported one arrest and two officers injured."
+   ],
+   [
+    "Next match",
+    "Sun 13 Dec, 7:00 PM UK / 1:00 PM CT: Crystal Palace v Manchester United. Bottom against 19th. A win could lift United out of the bottom three, depending on Sunderland and Ipswich's results."
+   ],
+   [
+    "Manager",
+    "Mauricio Pochettino replaced Michael Carrick, who was sacked in November. After the Coventry win he said he wants to be the bridge between the club and the fans."
+   ],
+   [
+    "Team news",
+    "Leny Yoro was injured in a warm-up that Pochettino says was rushed by the protest delay; he has asked the Premier League to review its protocols. No return date has been given."
+   ],
+   [
+    "Off the pitch",
+    "Co-chairman Avram Glazer said he does not blame supporters for their frustration. Pundits are debating whether the league could punish the club over the protests."
+   ],
+   [
+    "Transfer talk",
+    "AC Milan are reported to remain interested in Bruno Fernandes."
+   ]
+  ],
+  "academy": [
+   [
+    "Under-21s",
+    "Drew 1-1 with Juventus on 2 Dec, a week after a 4-0 win over Crystal Palace. A match against Genk was postponed."
+   ],
+   [
+    "Under-18s",
+    "Won 3-1 at Burnley on 3 Dec to reach the next round of the FA Youth Cup, despite having a player sent off; academy coach Darren Fletcher praised the response. League form is mixed: a 3-1 defeat at Leeds on 28 Nov and a 3-2 home loss to Derby before that."
+   ],
+   [
+    "Under-19s",
+    "Drew 2-2 away to Sporting in the UEFA Youth League."
+   ]
+  ],
+  "loans": [
+   "Jayce Fitzgerald (19, Rotherham United, League Two): an established starter with two assists and several man-of-the-match awards; named Player of the Month for October.",
+   "Dan Gore (22, Luton Town, League One): back in the side after an injury-hit start; set up a goal in the FA Cup.",
+   "Ethan Wheatley (Lincoln City, Championship): still looking for his first goal after an injury delayed his start.",
+   "Chido Obi (18, Willem II, Netherlands): seven appearances, all off the bench, no goals yet.",
+   "Sekou Kone (20, Lausanne-Sport, Switzerland): scored and assisted in a 6-0 Swiss Cup win; mostly a substitute since a September red card.",
+   "Jacob Devaney (19, Hibernian, Scotland): back from an ankle injury after starting the first four games.",
+   "Jack Moorhouse (Dundee United, Scotland): back at United for a long spell out with a knee ligament injury.",
+   "Solomon Honor (20, Southport): lost his place in goal and is back training at Carrington.",
+   "Elyh Harrison (Greenock Morton, Scotland): in goal for a side whose form has picked up after a poor start."
+  ],
+  "academyNote": "Loan updates are as of late November; academy results are from the club's own site."
+ }
+}
