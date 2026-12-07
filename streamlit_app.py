@@ -415,6 +415,15 @@ def race_table_html(lg: espn.League, race: report.Race) -> str:
             f'<th>Pts</th><th>{gap_head}</th><th>Form</th></tr>{"".join(body)}</table></div>')
 
 
+def league_rows():
+    """Leagues two to a row, in pyramid order. Each row gets its own columns, so on a
+    phone (where columns stack) they still read Premier League, Championship,
+    League One, League Two, top to bottom."""
+    for i in range(0, len(LEAGUES), 2):
+        pair = LEAGUES[i:i + 2]
+        yield from zip(pair, st.columns(2))
+
+
 def race_card(lg: espn.League, d: dict) -> str:
     rc = report.races(lg, d["rows"])
     if not rc:
@@ -533,9 +542,8 @@ with tabs[0]:
 
     # The news desk: each league's top stories
     html_('<div class="section-title">The news desk</div>')
-    cols = st.columns(2)
-    for i, lg in enumerate(LEAGUES):
-        with cols[i % 2]:
+    for lg, col in league_rows():
+        with col:
             items = [(lg.short, s) for s in data[lg.code]["news"] if s.headline not in shown]
             html_(f'<div class="card"><h3>{E(lg.name)}</h3>{news_list_html(items, 4)}</div>')
 
@@ -550,15 +558,13 @@ with tabs[0]:
 
     # The races, then the latest scores and what's coming up
     html_('<div class="section-title">The races: promotion and relegation</div>')
-    cols = st.columns(2)
-    for i, lg in enumerate(LEAGUES):
-        with cols[i % 2]:
+    for lg, col in league_rows():
+        with col:
             html_(race_card(lg, data[lg.code]))
 
     html_('<div class="section-title">Latest scores</div>')
-    cols = st.columns(2)
-    for i, lg in enumerate(LEAGUES):
-        with cols[i % 2]:
+    for lg, col in league_rows():
+        with col:
             res = "".join(match_line(m) for m in last_round(data[lg.code]["recent"])[::-1][:8])
             html_(f'<div class="card"><h3>{E(lg.name)}</h3>{res or "<span class=muted>No recent games.</span>"}</div>')
 
