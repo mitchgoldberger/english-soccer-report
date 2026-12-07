@@ -272,7 +272,7 @@ html_(f"""<div class="hero"><div class="rule"></div>
 <h1>The English Soccer Daily Report</h1>
 <div class="rule"></div>
 <div class="sub">Prepared expressly for Sir Thomas White</div>
-<div class="meta"><span>{E(now_ct.strftime('%A, %B %-d, %Y'))}</span><span>Premier League · Championship · League One · League Two</span><span>Live from ESPN</span></div></div>""")
+<div class="meta"><span>{E(now_ct.strftime('%A, %B %-d, %Y'))}</span><span>Premier League · Championship · League One · League Two</span></div></div>""")
 
 c1, c2 = st.columns([6, 1])
 with c2:
