@@ -13,8 +13,17 @@ from pathlib import Path
 
 import streamlit as st
 
+import importlib
+
 import espn
 import report
+
+# Streamlit Cloud can keep an older copy of espn.py / report.py in memory after
+# an update, so a new function looks "missing". Reload them if that happens.
+if not all(hasattr(espn, f) for f in ("leaders", "Leader", "news", "standings")):
+    espn = importlib.reload(espn)
+if not hasattr(report, "races"):
+    report = importlib.reload(report)
 from espn import CT, LEAGUES, MAN_UTD, MAN_UTD_ID, UK
 
 st.set_page_config(page_title="English Soccer Daily Report", page_icon="⚽", layout="wide")
@@ -250,22 +259,27 @@ h4 {{ font-family: 'Playfair Display', Georgia, serif; font-weight: 800; }}
 # ------------------------------------------------------------------ data
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def load_league(code: str) -> dict:
+    """Every feed is fetched on its own, so one that fails (or a missing
+    function) leaves that part blank instead of taking the page down."""
     today = datetime.now(UK).date()
     out = {"rows": [], "recent": [], "upcoming": [], "scorers": [], "news": [], "errors": [],
            "leaders": {"scorers": [], "assists": [], "assists_derived": True, "pool": []}}
-    try:
-        out["rows"] = espn.standings(code)
-    except Exception as e:  # keep the page up if one feed fails
-        out["errors"].append(f"table ({e.__class__.__name__})")
-    out["recent"] = espn.matches_between(code, today - timedelta(days=42), today)
-    out["upcoming"] = [m for m in espn.matches_between(code, today, today + timedelta(days=8)) if not m.finished]
-    espn.add_form(out["rows"], [m for m in out["recent"] if m.finished])
-    for key, fn in (("leaders", espn.leaders), ("news", lambda c: espn.news(c, n=12))):
+
+    def soft(key, fn):
         try:
-            out[key] = fn(code)
-        except Exception as e:
+            return fn()
+        except Exception as e:  # keep the page up if one feed fails
             out["errors"].append(f"{key} ({e.__class__.__name__})")
-    out["scorers"] = [(x.name, x.team, x.goals or 0) for x in out["leaders"]["scorers"]]
+            return None
+
+    out["rows"] = soft("table", lambda: espn.standings(code)) or []
+    out["recent"] = soft("results", lambda: espn.matches_between(code, today - timedelta(days=42), today)) or []
+    out["upcoming"] = soft("fixtures", lambda: [m for m in espn.matches_between(code, today, today + timedelta(days=8))
+                                                if not m.finished]) or []
+    soft("form", lambda: espn.add_form(out["rows"], [m for m in out["recent"] if m.finished]))
+    out["leaders"] = soft("goals and assists", lambda: espn.leaders(code)) or out["leaders"]
+    out["news"] = soft("news", lambda: espn.news(code, n=12)) or []
+    out["scorers"] = [(x.name, x.team, x.goals or 0) for x in out["leaders"].get("scorers", [])]
     return out
 
 
