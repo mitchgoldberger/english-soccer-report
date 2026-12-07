@@ -11,7 +11,7 @@ League One and League Two:
 - **Manchester United**: results, fixtures, where they sit, team news, and the
   academy (U21s, U18s, the Premier League 2 table, debuts, players out on loan).
 - **One tab per league**: the races, full table with form, results,
-  fixtures, top scorers and news.
+  fixtures, goals and assists leaders (with appearances) and news.
 
 ## Where the data comes from
 
@@ -24,6 +24,8 @@ The academy and loan notes are the one part kept by hand, in
 `data/academy.json`, because no free feed covers them. Edit that file (on
 GitHub: open it, press the pencil, save) to update them; the date at the top
 (`as_of`) is shown on the page.
+The Under-21s goals and assists (`u21_stats`) and each loan player's apps,
+goals and assists are hand-tallied too, each with its own as-of date.
 
 ## Running it
 

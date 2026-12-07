@@ -60,7 +60,9 @@ for lg in d["leagues"]:
     for day, evs in days.items():
         write(f"{code}_scoreboard_dates-{day}", {"events": evs})
     write(f"{code}_statistics", {"stats": [{"name": "goalsLeaders", "leaders": [
-        {"value": n, "athlete": {"displayName": p, "team": {"displayName": t}}} for p, t, n in lg["scorers"]]}]})
+        {"value": n, "athlete": {"displayName": p, "team": {"displayName": t}, "statistics": [
+            {"name": "appearances", "value": 14}, {"name": "totalGoals", "value": n},
+            {"name": "goalAssists", "value": (len(p) % 5)}]}} for p, t, n in lg["scorers"]]}]})
     arts = [{"headline": text.split(";")[0][:90], "description": text, "published": day + "T09:00:00Z",
              "links": {"web": {"href": "https://www.espn.com/soccer/"}}, "images": []} for day, text in lg["news"]]
     write(f"{code}_news_limit-30", {"articles": arts})

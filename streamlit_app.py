@@ -195,6 +195,8 @@ p.take {{ font-size: .92rem; color: {BLACK}; margin: 2px 0 8px; line-height: 1.5
 .loan {{ background: #fff; border: 1px solid var(--rule); border-left: 5px solid {RED}; padding: 10px 12px; }}
 .loan .lvl {{ float: right; background: {GOLD}; color: {BLACK}; font-size: .64rem; font-weight: 800; padding: 2px 7px; text-transform: uppercase; }}
 .loan .club {{ color: {RED}; font-weight: 700; font-size: .85rem; margin: 2px 0 4px; }}
+.loan .lstat {{ font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: .95rem; color: {BLACK};
+  border-top: 2px solid {GOLD}; padding-top: 5px; margin: 4px 0 2px; }}
 .loan .how {{ font-size: .86rem; color: {BLACK}; }}
 .nm-short {{ display: none; }}
 .tw {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
@@ -249,7 +251,8 @@ h4 {{ font-family: 'Playfair Display', Georgia, serif; font-weight: 800; }}
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def load_league(code: str) -> dict:
     today = datetime.now(UK).date()
-    out = {"rows": [], "recent": [], "upcoming": [], "scorers": [], "news": [], "errors": []}
+    out = {"rows": [], "recent": [], "upcoming": [], "scorers": [], "news": [], "errors": [],
+           "leaders": {"scorers": [], "assists": [], "assists_derived": True, "pool": []}}
     try:
         out["rows"] = espn.standings(code)
     except Exception as e:  # keep the page up if one feed fails
@@ -257,11 +260,12 @@ def load_league(code: str) -> dict:
     out["recent"] = espn.matches_between(code, today - timedelta(days=42), today)
     out["upcoming"] = [m for m in espn.matches_between(code, today, today + timedelta(days=8)) if not m.finished]
     espn.add_form(out["rows"], [m for m in out["recent"] if m.finished])
-    for key, fn in (("scorers", espn.top_scorers), ("news", lambda c: espn.news(c, n=12))):
+    for key, fn in (("leaders", espn.leaders), ("news", lambda c: espn.news(c, n=12))):
         try:
             out[key] = fn(code)
         except Exception as e:
             out["errors"].append(f"{key} ({e.__class__.__name__})")
+    out["scorers"] = [(x.name, x.team, x.goals or 0) for x in out["leaders"]["scorers"]]
     return out
 
 
@@ -413,6 +417,26 @@ def race_table_html(lg: espn.League, race: report.Race) -> str:
                     f'<td class="gap-c">{gap}</td><td class="frm">{form_html(r.form)}</td></tr>')
     return (f'<div class="tw"><table class="lt race"><tr><th>#</th><th class="l">Team</th><th class="hide-sm">P</th>'
             f'<th>Pts</th><th>{gap_head}</th><th>Form</th></tr>{"".join(body)}</table></div>')
+
+
+def dash(v) -> str:
+    return "–" if v is None else str(v)
+
+
+def leaders_html(ld: dict) -> str:
+    """Two tables: top scorers and top assists, each with appearances."""
+    def tbl(title, rows, key):
+        if not rows:
+            return f'<div class="card"><h3>{title}</h3><span class="muted">Not available right now.</span></div>'
+        body = "".join(f'<tr><td class="pos">{i}</td><td class="l"><b>{E(x.name)}</b></td><td class="l">{tn(x.team)}</td>'
+                       f'<td class="hide-sm">{dash(x.apps)}</td><td class="{"pts" if key == "g" else ""}">{dash(x.goals)}</td>'
+                       f'<td class="{"pts" if key == "a" else ""}">{dash(x.assists)}</td></tr>'
+                       for i, x in enumerate(rows, 1))
+        return (f'<div class="card"><h3>{title}</h3><div class="tw"><table class="lt"><tr><th>#</th><th class="l">Player</th>'
+                f'<th class="l">Team</th><th class="hide-sm">Apps</th><th>G</th><th>A</th></tr>{body}</table></div></div>')
+    note = ('<p class="muted" style="margin-top:6px">Assist leaders are ranked from the players on ESPN\'s scoring chart, '
+            'so a player with assists but few goals may be missing.</p>') if ld.get("assists_derived") and ld.get("assists") else ""
+    return tbl("Top scorers", ld.get("scorers", []), "g") + tbl("Top assists", ld.get("assists", []), "a") + note
 
 
 def league_rows():
@@ -595,13 +619,19 @@ with tabs[1]:
         words = "".join(f"<p>{E(p)}</p>" for p in report.united_report(mu_lg, rows, mu["recent"], mu["upcoming"]))
         html_(f'<div class="card written-card"><h3>The United report</h3>{words}</div>')
         goals = report.united_goals(mu["recent"])
-        league_goals = [(n, g) for n, t, g in mu["scorers"] if t == MAN_UTD]
+        mu_pool = sorted([x for x in mu["leaders"]["pool"] if x.team == MAN_UTD],
+                         key=lambda x: (-(x.goals or 0), -(x.assists or 0)))
         sc_rows = "".join(f'<tr><td class="l"><b>{E(n)}</b></td><td class="pts">{g}</td></tr>' for n, g in goals[:8])
-        lg_line = (" League scoring chart: " + ", ".join(f"{E(n)} {g}" for n, g in league_goals) + ".") if league_goals else ""
-        if goals or league_goals:
-            html_(f'<div class="card"><h3>United scorers</h3>'
-                  + (f'<div class="tw"><table class="lt compact"><tr><th class="l">Last six weeks</th><th>Goals</th></tr>{sc_rows}</table></div>' if goals else "")
-                  + f'<p class="muted" style="margin-top:8px">{lg_line}</p></div>')
+        if goals or mu_pool:
+            season = ""
+            if mu_pool:
+                season = ('<div class="tw"><table class="lt compact"><tr><th class="l">League season</th><th>Apps</th><th>Goals</th><th>Assists</th></tr>'
+                          + "".join(f'<tr><td class="l"><b>{E(x.name)}</b></td><td>{dash(x.apps)}</td>'
+                                    f'<td class="pts">{dash(x.goals)}</td><td class="pts">{dash(x.assists)}</td></tr>' for x in mu_pool)
+                          + '</table></div><p class="muted" style="margin-top:6px">United players on ESPN\'s league scoring and assist charts.</p>')
+            html_(f'<div class="card"><h3>United goals and assists</h3>{season}'
+                  + (f'<div class="tw" style="margin-top:10px"><table class="lt compact"><tr><th class="l">Scorers, last six weeks</th><th>Goals</th></tr>{sc_rows}</table></div>' if goals else "")
+                  + '</div>')
 
         left, right = st.columns([3, 2])
         with left:
@@ -636,12 +666,33 @@ with tabs[1]:
                 html_(f'<div class="card"><h3>{E(u21.get("title", "Under-21s table"))}</h3><div class="tw"><table class="lt compact">'
                       f'<tr><th>#</th><th class="l">Team</th><th>P</th><th>Pts</th></tr>{t_rows}</table></div>'
                       f'<p class="muted" style="margin-top:6px">{E(u21.get("note", ""))}</p></div>')
+            us = ac.get("u21_stats") or {}
+            if us.get("players"):
+                p_rows = "".join(
+                    f'<tr><td class="l"><b>{E(x["player"])}</b>'
+                    + (f'<div class="scorers">{E(x["note"])}</div>' if x.get("note") else "")
+                    + f'</td><td>{dash(x.get("apps"))}</td><td class="pts">{x["goals"]}</td><td class="pts">{x["assists"]}</td></tr>'
+                    for x in us["players"])
+                html_(f'<div class="card"><h3>{E(us.get("title", "Under-21s stats"))}</h3>'
+                      f'<p class="muted" style="margin:0 0 8px">{E(us.get("covers", ""))}</p>'
+                      f'<div class="tw"><table class="lt compact"><tr><th class="l">Player</th><th>Apps</th><th>G</th><th>A</th></tr>{p_rows}</table></div>'
+                      f'<p class="muted" style="margin-top:8px"><b>Goalkeepers:</b> {E(us.get("keepers", ""))}</p>'
+                      f'<p class="muted">As of {E(us.get("as_of", ""))}. {E(us.get("source", ""))} {E(us.get("caveat", ""))}</p></div>')
+
+            def loan_stats(l):
+                if l.get("apps") is None:
+                    return ""
+                line = f'{l["apps"]} apps · {l.get("goals", 0)} goals · {l.get("assists", 0)} assists'
+                return (f'<div class="lstat">{E(line)}</div>'
+                        + (f'<div class="scorers">{E(l["stats_note"])}</div>' if l.get("stats_note") else ""))
             loans = "".join(
                 f'<div class="loan"><div class="who"><b>{E(l["player"])}</b>{" (" + str(l["age"]) + ")" if l.get("age") else ""}'
                 f'<span class="lvl">{E(l["level"])}</span></div><div class="club">{E(l["club"])}</div>'
-                f'<div class="how">{E(l["status"])}</div></div>'
+                f'{loan_stats(l)}<div class="how">{E(l["status"])}</div></div>'
                 for l in ac.get("loans", []))
             html_(f'<h4>Out on loan</h4><div class="loans">{loans}</div>')
+            if ac.get("loan_stats_as_of"):
+                html_(f'<p class="muted">Loan stats as of {E(ac["loan_stats_as_of"])}, all competitions. {E(ac.get("loan_stats_source", ""))}</p>')
             html_(f'<p class="muted" style="margin-top:8px">Academy notes as of {E(ac.get("as_of", ""))}. {E(ac.get("note", ""))}</p>')
         academy_news = espn.tagged(mu_news, ("academy", "youth", "under-18", "under-21", "u18", "u21", "loan", "debut", "teenager", "prospect"))
         if academy_news:
@@ -654,7 +705,7 @@ for tab, lg in zip(tabs[2:], LEAGUES):
         if d["errors"]:
             st.warning("Some data couldn't be loaded just now: " + ", ".join(d["errors"]) + ". Try Refresh now.")
         html_(card("The story", brief(lg, d)))
-        t_race, t_table, t_res, t_fix, t_sc, t_news = st.tabs(["Races", "Table", "Results", "Fixtures", "Top scorers", "News"])
+        t_race, t_table, t_res, t_fix, t_sc, t_news = st.tabs(["Races", "Table", "Results", "Fixtures", "Goals & assists", "News"])
         with t_race:
             html_(race_card(lg, d))
         with t_table:
@@ -666,12 +717,7 @@ for tab, lg in zip(tabs[2:], LEAGUES):
         with t_fix:
             html_(matches_by_day(d["upcoming"], False))
         with t_sc:
-            if d["scorers"]:
-                rows_html = "".join(f'<tr><td class="pos">{i}</td><td class="l"><b>{E(n)}</b></td><td class="l">{tn(t)}</td>'
-                                    f'<td class="pts">{g}</td></tr>' for i, (n, t, g) in enumerate(d["scorers"], 1))
-                html_(f'<div class="tw"><table class="lt"><tr><th>#</th><th class="l">Player</th><th class="l">Team</th><th>Goals</th></tr>{rows_html}</table></div>')
-            else:
-                st.info("Top scorers aren't available right now.")
+            html_(leaders_html(d["leaders"]))
         with t_news:
             html_(stories_html(d["news"]))
 

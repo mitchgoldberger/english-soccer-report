@@ -1,138 +1,298 @@
 {
-  "as_of": "2026-12-06",
-  "note": "Academy results and loan notes are entered by hand (no free feed covers youth football). Youth results are from the club's own reports; loan notes were last checked in late November. Ask Claude to refresh this file when you want new notes.",
-  "teams": [
-    {
-      "team": "Under-21s",
-      "latest": "Drew 1-1 with Juventus (2 Dec), a week after a 4-0 win over Crystal Palace. A match against Genk was postponed."
-    },
-    {
-      "team": "Under-18s",
-      "latest": "Won 3-1 at Burnley (3 Dec) to reach the next round of the FA Youth Cup despite a red card; Darren Fletcher praised the response. League form mixed: lost 3-1 at Leeds (28 Nov) and 3-2 at home to Derby."
-    },
-    {
-      "team": "Under-19s",
-      "latest": "Drew 2-2 away to Sporting in the UEFA Youth League."
-    }
-  ],
-  "debuts": "No first-team debuts found since the last check.",
-  "loans": [
-    {
-      "player": "Jayce Fitzgerald",
-      "age": 19,
-      "club": "Rotherham United",
-      "level": "League Two",
-      "status": "Established starter, two assists, October Player of the Month."
-    },
-    {
-      "player": "Dan Gore",
-      "age": 22,
-      "club": "Luton Town",
-      "level": "League One",
-      "status": "Back in the side after an injury-hit start; set up a goal in the FA Cup."
-    },
-    {
-      "player": "Ethan Wheatley",
-      "age": null,
-      "club": "Lincoln City",
-      "level": "Championship",
-      "status": "Still looking for a first goal after an injury delayed his start."
-    },
-    {
-      "player": "Chido Obi",
-      "age": 18,
-      "club": "Willem II",
-      "level": "Netherlands",
-      "status": "Seven appearances, all off the bench, no goals yet."
-    },
-    {
-      "player": "Sekou Kone",
-      "age": 20,
-      "club": "Lausanne-Sport",
-      "level": "Switzerland",
-      "status": "Scored and assisted in a 6-0 cup win; mostly a substitute since a September red card."
-    },
-    {
-      "player": "Jacob Devaney",
-      "age": 19,
-      "club": "Hibernian",
-      "level": "Scotland",
-      "status": "Back from an ankle injury after starting the first four games."
-    },
-    {
-      "player": "Jack Moorhouse",
-      "age": null,
-      "club": "Dundee United",
-      "level": "Scotland",
-      "status": "Back at United for a long spell out with a knee ligament injury."
-    },
-    {
-      "player": "Solomon Honor",
-      "age": 20,
-      "club": "Southport",
-      "level": "Non-league",
-      "status": "Lost his place in goal; back training at Carrington."
-    },
-    {
-      "player": "Elyh Harrison",
-      "age": null,
-      "club": "Greenock Morton",
-      "level": "Scotland",
-      "status": "In goal for a side whose form has picked up after a poor start."
-    }
-  ],
-  "u21_table": {
-    "title": "Under-21s: Premier League 2 (top eight)",
-    "note": "Entered by hand on 7 Dec 2026 from the Premier League 2 table on Crystal Palace's club website. United have games in hand on most of the sides above them.",
-    "rows": [
-      [
-        1,
-        "Chelsea",
-        8,
-        19
-      ],
-      [
-        2,
-        "Southampton",
-        7,
-        16
-      ],
-      [
-        3,
-        "Tottenham Hotspur",
-        8,
-        16
-      ],
-      [
-        4,
-        "Nottingham Forest",
-        8,
-        16
-      ],
-      [
-        5,
-        "Liverpool",
-        7,
-        14
-      ],
-      [
-        6,
-        "Manchester United",
-        6,
-        13
-      ],
-      [
-        7,
-        "Fulham",
-        8,
-        13
-      ],
-      [
-        8,
-        "Norwich City",
-        8,
-        13
-      ]
-    ]
+ "as_of": "2026-12-06",
+ "note": "Academy results and loan notes are entered by hand (no free feed covers youth football). Youth results are from the club's own reports; loan notes were last checked in late November. Ask Claude to refresh this file when you want new notes.",
+ "teams": [
+  {
+   "team": "Under-21s",
+   "latest": "Drew 1-1 with Juventus (2 Dec), a week after a 4-0 win over Crystal Palace. A match against Genk was postponed."
+  },
+  {
+   "team": "Under-18s",
+   "latest": "Won 3-1 at Burnley (3 Dec) to reach the next round of the FA Youth Cup despite a red card; Darren Fletcher praised the response. League form mixed: lost 3-1 at Leeds (28 Nov) and 3-2 at home to Derby."
+  },
+  {
+   "team": "Under-19s",
+   "latest": "Drew 2-2 away to Sporting in the UEFA Youth League."
   }
+ ],
+ "debuts": "No first-team debuts found since the last check.",
+ "loans": [
+  {
+   "player": "Jayce Fitzgerald",
+   "age": 19,
+   "club": "Rotherham United",
+   "level": "League Two",
+   "status": "Established starter, two assists, October Player of the Month.",
+   "apps": 18,
+   "goals": 0,
+   "assists": 2,
+   "stats_note": "League 13, EFL Trophy 3, FA Cup 2. Both assists in the league."
+  },
+  {
+   "player": "Dan Gore",
+   "age": 22,
+   "club": "Luton Town",
+   "level": "League One",
+   "status": "Back in the side after an injury-hit start; set up a goal in the FA Cup.",
+   "apps": 15,
+   "goals": 0,
+   "assists": 2,
+   "stats_note": "League 10, FA Cup 2, EFL Trophy 3. Assists in the FA Cup and EFL Trophy."
+  },
+  {
+   "player": "Ethan Wheatley",
+   "age": null,
+   "club": "Lincoln City",
+   "level": "Championship",
+   "status": "Still looking for a first goal after an injury delayed his start.",
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "stats_note": "League 1, League Cup 1. Injured until late November."
+  },
+  {
+   "player": "Chido Obi",
+   "age": 18,
+   "club": "Willem II",
+   "level": "Netherlands",
+   "status": "Seven appearances, all off the bench, no goals yet.",
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "stats_note": "All off the bench (62 league minutes). Dropped by Willem II for breaking team rules, reported 4-5 Dec."
+  },
+  {
+   "player": "Sekou Kone",
+   "age": 20,
+   "club": "Lausanne-Sport",
+   "level": "Switzerland",
+   "status": "Scored and assisted in a 6-0 cup win; mostly a substitute since a September red card.",
+   "apps": 12,
+   "goals": 1,
+   "assists": 2,
+   "stats_note": "League 11, Swiss Cup 1 or 2. Goal and an assist in the cup, an assist in the league."
+  },
+  {
+   "player": "Jacob Devaney",
+   "age": 19,
+   "club": "Hibernian",
+   "level": "Scotland",
+   "status": "Back from an ankle injury after starting the first four games.",
+   "apps": 9,
+   "goals": 0,
+   "assists": 0,
+   "stats_note": "League 8 (4 starts), League Cup 1. Sent off v Dundee United; missed about a month injured."
+  },
+  {
+   "player": "Jack Moorhouse",
+   "age": null,
+   "club": "Dundee",
+   "level": "Scotland",
+   "status": "Loan cut short by a knee ligament injury; back at Carrington.",
+   "apps": 2,
+   "goals": 0,
+   "assists": 0,
+   "stats_note": "Loan ended after a knee ligament injury in a September friendly; back at United."
+  },
+  {
+   "player": "Solomon Honor",
+   "age": 20,
+   "club": "Southport",
+   "level": "Non-league",
+   "status": "Lost his place in goal; back training at Carrington.",
+   "apps": 7,
+   "goals": 0,
+   "assists": 0,
+   "stats_note": "Started the first seven games in goal, then lost his place (reported 24 Nov)."
+  },
+  {
+   "player": "Elyh Harrison",
+   "age": null,
+   "club": "Greenock Morton",
+   "level": "Scotland",
+   "status": "In goal for a side whose form has picked up after a poor start.",
+   "apps": 14,
+   "goals": 0,
+   "assists": 0,
+   "stats_note": "League 13, Scottish Cup 1. One clean sheet confirmed (cup); league clean sheets not found."
+  }
+ ],
+ "u21_table": {
+  "title": "Under-21s: Premier League 2 (top eight)",
+  "note": "Entered by hand on 7 Dec 2026 from the Premier League 2 table on Crystal Palace's club website. United have games in hand on most of the sides above them.",
+  "rows": [
+   [
+    1,
+    "Chelsea",
+    8,
+    19
+   ],
+   [
+    2,
+    "Southampton",
+    7,
+    16
+   ],
+   [
+    3,
+    "Tottenham Hotspur",
+    8,
+    16
+   ],
+   [
+    4,
+    "Nottingham Forest",
+    8,
+    16
+   ],
+   [
+    5,
+    "Liverpool",
+    7,
+    14
+   ],
+   [
+    6,
+    "Manchester United",
+    6,
+    13
+   ],
+   [
+    7,
+    "Fulham",
+    8,
+    13
+   ],
+   [
+    8,
+    "Norwich City",
+    8,
+    13
+   ]
+  ]
+ },
+ "u21_stats": {
+  "title": "Under-21s: goals and assists this season",
+  "as_of": "2026-12-07",
+  "covers": "All 8 games up to 2 Dec 2026: 6 in Premier League 2 and 2 in the Premier League International Cup.",
+  "source": "Tallied by hand from match reports and player ratings on The People's Person (line-ups, substitutes and who set up each goal). Not an official stats feed.",
+  "players": [
+   {
+    "player": "Enzo Kana-Biyik",
+    "apps": 6,
+    "goals": 3,
+    "assists": 0,
+    "note": "2 of his goals came in the International Cup"
+   },
+   {
+    "player": "Jack Fletcher",
+    "apps": 5,
+    "goals": 1,
+    "assists": 3,
+    "note": ""
+   },
+   {
+    "player": "JJ Gabriel",
+    "apps": 2,
+    "goals": 2,
+    "assists": 2,
+    "note": ""
+   },
+   {
+    "player": "Victor Musa",
+    "apps": 5,
+    "goals": 2,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Jaydan Kamason",
+    "apps": 7,
+    "goals": 2,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Dan Armer",
+    "apps": 7,
+    "goals": 2,
+    "assists": 0,
+    "note": "one penalty; sent off v Burnley"
+   },
+   {
+    "player": "Amir Ibragimov",
+    "apps": 8,
+    "goals": 2,
+    "assists": 0,
+    "note": ""
+   },
+   {
+    "player": "Shea Lacey",
+    "apps": 1,
+    "goals": 2,
+    "assists": 0,
+    "note": "first-team player, one game"
+   },
+   {
+    "player": "Tynan Thompson",
+    "apps": 6,
+    "goals": 0,
+    "assists": 3,
+    "note": ""
+   },
+   {
+    "player": "Jim Thwaites",
+    "apps": 8,
+    "goals": 1,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Ashton Missin",
+    "apps": 7,
+    "goals": 1,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Samuel Lusale",
+    "apps": 4,
+    "goals": 1,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Yuel Helafu",
+    "apps": 3,
+    "goals": 1,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Bendito Mantato",
+    "apps": 7,
+    "goals": 1,
+    "assists": 0,
+    "note": ""
+   },
+   {
+    "player": "Tyler Fletcher",
+    "apps": 6,
+    "goals": 0,
+    "assists": 1,
+    "note": ""
+   },
+   {
+    "player": "Jaume Camacho",
+    "apps": 1,
+    "goals": 0,
+    "assists": 1,
+    "note": "assist on his debut v Forest"
+   }
+  ],
+  "keepers": "Cameron Byrne-Hughes 5 games, 1 clean sheet; Dermot Mee 2 games, 1 clean sheet; Will Murdock 1 game.",
+  "caveat": "Two assists in the Leicester game are credited differently by different reports; the match report's version is used. United also got one own goal (v Monaco)."
+ },
+ "loan_stats_as_of": "2026-12-07",
+ "loan_stats_source": "Hand-entered from Opta Analyst, Soccerway, ESPN, league and club sites, and Planet Football's loan round-up."
 }

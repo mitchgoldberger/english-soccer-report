@@ -242,18 +242,60 @@ def _safe(fn, *a):
         return []
 
 
-def top_scorers(code: str, n: int = 10) -> list[tuple[str, str, int]]:
+@dataclass
+class Leader:
+    name: str
+    team: str
+    goals: int | None
+    assists: int | None
+    apps: int | None
+
+
+def _num(v) -> int | None:
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def _leader(l: dict) -> tuple[Leader, int | None]:
+    ath = l.get("athlete") or {}
+    team = (ath.get("team") or l.get("team") or {}).get("displayName", "")
+    stats = {}
+    for st_ in ath.get("statistics") or l.get("statistics") or []:
+        if isinstance(st_, dict) and st_.get("name"):
+            stats[st_["name"]] = _num(st_.get("value"))
+    return Leader(ath.get("displayName", "?"), team, stats.get("totalGoals"),
+                  stats.get("goalAssists"), stats.get("appearances")), _num(l.get("value"))
+
+
+def leaders(code: str, n: int = 10) -> dict:
+    """Goal and assist leaders. ESPN's statistics feed always has a goals list; each
+    player in it carries goals, assists and appearances. If ESPN also sends an
+    assists list we use it; if not, assist leaders are ranked from the players ESPN lists."""
     data = _get(f"{SITE}/{code}/statistics")
+    goals, assists = [], []
     for s in data.get("stats", []):
-        if s.get("name") == "goalsLeaders":
-            out = []
-            for l in s.get("leaders", [])[:n]:
-                ath = l.get("athlete", {})
-                out.append((ath.get("displayName", "?"),
-                            (ath.get("team") or {}).get("displayName", ""),
-                            int(l.get("value", 0))))
-            return out
-    return []
+        name = (s.get("name") or "").lower()
+        for l in s.get("leaders", []):
+            ld, value = _leader(l)
+            if "goal" in name and "assist" not in name:
+                if ld.goals is None:
+                    ld.goals = value
+                goals.append(ld)
+            elif "assist" in name:
+                if ld.assists is None:
+                    ld.assists = value
+                assists.append(ld)
+    derived = not assists
+    if derived:
+        assists = sorted((g for g in goals if g.assists), key=lambda g: (-g.assists, -(g.goals or 0)))
+    pool = {(x.name, x.team): x for x in goals + assists}
+    return {"scorers": goals[:n], "assists": assists[:n], "assists_derived": derived, "pool": list(pool.values())}
+
+
+def top_scorers(code: str, n: int = 10) -> list[tuple[str, str, int]]:
+    return [(x.name, x.team, x.goals or 0) for x in leaders(code, n)["scorers"]]
 
 
 @dataclass
