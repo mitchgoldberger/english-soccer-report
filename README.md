@@ -4,12 +4,13 @@ A one-page daily football paper, prepared expressly for Sir Thomas White, in
 Manchester United colours. It covers the Premier League, Championship,
 League One and League Two:
 
-- **Today**: the top story, a Manchester United feature box, every league's
-  table (promotion, play-off and relegation places in colour), latest scores,
-  manager and injury news, and what's coming up.
+- **Today**: a written lead story from the day's results, the latest
+  headlines, a Manchester United report, the news desk for each league, the
+  buzz (transfer talk, managers, injuries), the promotion and relegation races
+  with a written take on each, latest scores and what's coming up.
 - **Manchester United**: results, fixtures, where they sit, team news, and the
-  academy (U21s, U18s, debuts, players out on loan).
-- **One tab per league**: the story so far, full table with form, results,
+  academy (U21s, U18s, the Premier League 2 table, debuts, players out on loan).
+- **One tab per league**: the races, full table with form, results,
   fixtures, top scorers and news.
 
 ## Where the data comes from

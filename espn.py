@@ -306,8 +306,15 @@ KEYWORDS_MANAGER = ("sack", "appoint", "manager", "head coach", "boss", "interim
 KEYWORDS_INJURY = ("injur", "ruled out", "out for", "hamstring", "knee", "ankle", "calf", "fracture", "surgery")
 
 
+def mentions(story: Story, words: tuple[str, ...]) -> bool:
+    """True if the headline or summary has a word that starts with one of `words`."""
+    import re
+    text = (story.headline + " " + story.summary).lower()
+    return any(re.search(r"\b" + re.escape(w), text) for w in words)
+
+
 def tagged(stories: list[Story], words: tuple[str, ...]) -> list[Story]:
-    return [s for s in stories if any(w in (s.headline + " " + s.summary).lower() for w in words)]
+    return [s for s in stories if mentions(s, words)]
 
 
 def load_academy(path: Path) -> dict:
@@ -315,3 +322,5 @@ def load_academy(path: Path) -> dict:
         return json.loads(path.read_text())
     except (OSError, ValueError):
         return {}
+KEYWORDS_TRANSFER = ("transfer", "signing", "signs ", "sign ", "bid", "deal", "target", "january window", "loan", "linked", "move for",
+                     "contract", "transfer fee", "talks", "agree", "release clause")

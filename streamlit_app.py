@@ -14,6 +14,7 @@ from pathlib import Path
 import streamlit as st
 
 import espn
+import report
 from espn import CT, LEAGUES, MAN_UTD, MAN_UTD_ID, UK
 
 st.set_page_config(page_title="English Soccer Daily Report", page_icon="⚽", layout="wide")
@@ -148,6 +149,35 @@ tr.mu td.l {{ color: {RED}; }}
 table.lt.compact {{ box-shadow: none; border: 1px solid #eee; font-size: .82rem; }}
 table.lt td.gap {{ color: #aaa; padding: 2px; font-size: .7rem; }}
 .nm-short {{ display: none; }}
+.feature.written {{ background: linear-gradient(150deg, {BLACK} 0%, #2a0a08 60%, {RED} 100%); justify-content: flex-start;
+  min-height: 0; border-bottom: 5px solid {GOLD}; }}
+.feature.written p {{ color: #f2f2f2; font-size: 1.02rem; line-height: 1.55; max-width: none; margin: 0 0 10px; }}
+.feature.written p:first-of-type::first-letter {{ font-size: 2.6rem; font-weight: 800; float: left; line-height: .9; margin: 4px 8px 0 0; color: {GOLD}; }}
+.byline {{ color: {GOLD}; font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-top: 4px; }}
+.story img.thumb {{ float: right; width: 84px; height: 56px; object-fit: cover; border-radius: 8px; margin: 2px 0 6px 10px; }}
+.story::after {{ content: ""; display: block; clear: both; }}
+.mu-words p {{ color: #fff; font-size: 1.0rem; line-height: 1.5; margin: 0 0 8px; }}
+.mu-words {{ margin-bottom: 14px; }}
+.mu-news h3 {{ font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: {GOLD}; margin: 6px 0 4px; }}
+.mu-news .story {{ border-bottom: 1px solid rgba(255,255,255,.18); }}
+.mu-news .story a {{ color: #fff; }}
+.race-head {{ display: flex; justify-content: space-between; align-items: baseline; }}
+.race-head .left {{ font-size: .78rem; font-weight: 700; color: {RED}; }}
+.race-title {{ font-weight: 800; font-size: .92rem; margin: 12px 0 2px; }}
+p.take {{ font-size: .9rem; color: #333; margin: 2px 0 8px; line-height: 1.45; }}
+table.lt.race {{ box-shadow: none; border: 1px solid #eee; font-size: .84rem; }}
+table.lt.race tr.line td {{ border-bottom: 3px dashed {RED}; }}
+table.lt td.gap-c {{ font-weight: 700; color: #444; }}
+table.lt td.frm {{ white-space: nowrap; }}
+.card.buzz {{ border-top: 4px solid {GOLD}; }}
+.card.red.written-card p {{ color: #fff; font-size: 1.0rem; line-height: 1.5; margin: 0 0 8px; }}
+.loans {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }}
+.loan {{ background: #fff; border: 1px solid #ececec; border-left: 5px solid {RED}; border-radius: 12px; padding: 10px 12px; }}
+.loan .lvl {{ float: right; background: {BLACK}; color: {GOLD}; font-size: .66rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }}
+.loan .club {{ color: {RED}; font-weight: 700; font-size: .85rem; margin: 2px 0 4px; }}
+.loan .how {{ font-size: .85rem; color: #444; }}
+@media (max-width: 900px) {{ .loans {{ grid-template-columns: 1fr 1fr; }} }}
+@media (max-width: 640px) {{ .loans {{ grid-template-columns: 1fr; }} }}
 .tw {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
 .fx .time .ct {{ color: #666; font-weight: 500; font-size: .78rem; }}
 .mufeature .fx .time .ct {{ color: #f3f3f3; }}
@@ -188,6 +218,13 @@ table.lt td.gap {{ color: #aaa; padding: 2px; font-size: .7rem; }}
   .scorers {{ font-size: .7rem; }}
   .legend span {{ margin-right: 10px; font-size: .74rem; }}
   .section-title {{ font-size: .98rem; }}
+  .feature.written p {{ font-size: .95rem; }}
+  .feature.written p:first-of-type::first-letter {{ font-size: 2.1rem; }}
+  .story img.thumb {{ width: 68px; height: 46px; }}
+  .mu-words p {{ font-size: .93rem; }}
+  table.lt.race {{ font-size: .78rem; }}
+  table.lt td.frm .pill {{ width: 15px; height: 15px; line-height: 15px; font-size: .58rem; margin-right: 1px; border-radius: 3px; }}
+  p.take {{ font-size: .86rem; }}
   .stTabs [data-baseweb="tab-list"] {{ overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }}
   .stTabs [data-baseweb="tab"] {{ padding: 10px 14px; min-height: 44px; font-size: .9rem; white-space: nowrap; flex: 0 0 auto; }}
 }}
@@ -207,7 +244,7 @@ def load_league(code: str) -> dict:
     out["recent"] = espn.matches_between(code, today - timedelta(days=42), today)
     out["upcoming"] = [m for m in espn.matches_between(code, today, today + timedelta(days=8)) if not m.finished]
     espn.add_form(out["rows"], [m for m in out["recent"] if m.finished])
-    for key, fn in (("scorers", espn.top_scorers), ("news", espn.news)):
+    for key, fn in (("scorers", espn.top_scorers), ("news", lambda c: espn.news(c, n=12))):
         try:
             out[key] = fn(code)
         except Exception as e:
@@ -218,7 +255,7 @@ def load_league(code: str) -> dict:
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def load_united_news() -> list:
     try:
-        return espn.news("eng.1", MAN_UTD_ID, n=10)
+        return espn.news("eng.1", MAN_UTD_ID, n=15)
     except Exception:
         return []
 
@@ -346,6 +383,73 @@ def brief(lg: espn.League, d: dict) -> str:
     return lead + bottom
 
 
+def race_table_html(lg: espn.League, race: report.Race) -> str:
+    gap_head = {"Title race": "Off top", "Promotion race": "To line", "Relegation": "To line"}.get(race.title, "To line")
+    body = []
+    for rr in race.rows:
+        r = rr.row
+        z = espn.zone_for(lg, r.pos)
+        style = f'background:{ZONE_TINT[z.kind]};' if z else ""
+        bar = f'box-shadow: inset 5px 0 0 {ZONE_COLOR[z.kind]};' if z else ""
+        cls = ["mu"] if r.team == MAN_UTD else []
+        if r.pos == race.line_after:
+            cls.append("line")
+        gap = "-" if rr.gap == 0 and race.title == "Title race" else f"{rr.gap:+d}"
+        body.append(f'<tr class="{" ".join(cls)}" style="{style}"><td class="pos" style="{bar}">{r.pos}</td>'
+                    f'<td class="l">{tn(r.team)}</td><td class="hide-sm">{r.played}</td><td class="pts">{r.pts}</td>'
+                    f'<td class="gap-c">{gap}</td><td class="frm">{form_html(r.form)}</td></tr>')
+    return (f'<div class="tw"><table class="lt race"><tr><th>#</th><th class="l">Team</th><th class="hide-sm">P</th>'
+            f'<th>Pts</th><th>{gap_head}</th><th>Form</th></tr>{"".join(body)}</table></div>')
+
+
+def race_card(lg: espn.League, d: dict) -> str:
+    rc = report.races(lg, d["rows"])
+    if not rc:
+        return card(lg.name, '<span class="muted">Table unavailable right now.</span>')
+    parts = [f'<div class="card race-card"><div class="race-head"><h3>{E(lg.name)}</h3>'
+             f'<span class="left">{rc.left} games left</span></div>']
+    for race in (rc.top, rc.bottom):
+        if not race:
+            continue
+        parts.append(f'<div class="race-title">{E(race.title)}</div><p class="take">{E(race.take)}</p>'
+                     + race_table_html(lg, race))
+    for x in rc.extra:
+        parts.append(f'<p class="take">{E(x)}</p>')
+    parts.append("</div>")
+    return "".join(parts)
+
+
+def written_html(story: report.Story) -> str:
+    paras = "".join(f"<p>{E(p)}</p>" for p in story.paragraphs)
+    return (f'<div class="feature written"><span class="tag">{E(story.kicker)}</span>'
+            f'<h2>{E(story.headline)}</h2>{paras}<div class="byline">The English Soccer Daily Report desk</div></div>')
+
+
+def news_list_html(items: list, n: int = 4) -> str:
+    """items: list of (tag, Story). Headline linked to its source, with the source's own summary."""
+    if not items:
+        return '<div class="muted">Nothing new right now.</div>'
+    out = []
+    for tag, s in items[:n]:
+        head = f'<a href="{E(s.url)}" target="_blank">{E(s.headline)}</a>' if s.url else f"<b>{E(s.headline)}</b>"
+        when = f' · {E(espn.day_label(s.published))}' if s.published else ""
+        img = f'<img class="thumb" src="{E(s.image)}" alt="">' if s.image else ""
+        summ = "" if s.summary.strip().lower().startswith(s.headline.strip().lower()[:40]) else E(s.summary)
+        out.append(f'<div class="story">{img}<span class="tag">{E(tag)}</span>{head}'
+                   f'<div class="muted">{summ}{when}</div></div>')
+    return "".join(out)
+
+
+def dedupe(items: list) -> list:
+    seen, out = set(), []
+    for tag, s in items:
+        k = s.headline.strip().lower()
+        if k and k not in seen:
+            seen.add(k)
+            out.append((tag, s))
+    return out
+
+
 # ------------------------------------------------------------------ page
 now_ct = datetime.now(CT)
 with st.spinner("Fetching the latest from all four leagues..."):
@@ -366,86 +470,89 @@ with c2:
 
 tabs = st.tabs(["Today", "Manchester United"] + [lg.short for lg in LEAGUES])
 
-# --- Today: laid out like a sports front page
+# --- Today: laid out like a newspaper front page. Stories first, tables lower down.
 with tabs[0]:
     all_news = []
     for lg in LEAGUES:
-        all_news += [(lg, s) for s in data[lg.code]["news"]]
-    all_news.sort(key=lambda x: x[1].published or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
-    lead = next(((lg, s) for lg, s in all_news if s.image and lg.code == "eng.1"), None) \
-        or next(((lg, s) for lg, s in all_news if s.image), None) or (all_news[0] if all_news else None)
+        all_news += [(lg.short, s) for s in data[lg.code]["news"]]
+    all_news += [("Man Utd", s) for s in mu_news]
+    all_news = dedupe(sorted(all_news, key=lambda x: x[1].published or datetime.min.replace(tzinfo=timezone.utc),
+                             reverse=True))
+    lead = report.lead_story(data, LEAGUES)
 
-    top_l, top_r = st.columns([2, 1])
+    top_l, top_r = st.columns([3, 2])
     with top_l:
         if lead:
-            lg, s = lead
+            html_(written_html(lead))
+        elif all_news:
+            tag, s = all_news[0]
             bg = (f"background-image: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,.88) 100%), url('{E(s.image)}');"
-                  if s.image else f"background: linear-gradient(135deg, {BLACK}, {RED});")
+                  if s.image else "")
             link = f'<a class="more" href="{E(s.url)}" target="_blank">Read the full story</a>' if s.url else ""
-            html_(f'<div class="feature" style="{bg}"><span class="tag">Top story · {E(lg.short)}</span>'
+            html_(f'<div class="feature" style="{bg}"><span class="tag">Top story · {E(tag)}</span>'
                   f'<h2>{E(s.headline)}</h2><p>{E(s.summary)}</p>{link}</div>')
         else:
-            html_(card("Top story", "No headlines available right now."))
+            html_(card("Top story", "No stories available right now."))
     with top_r:
-        rest = [(lg, s) for lg, s in all_news if not lead or s is not lead[1]][:6]
-        items = "".join(
-            f'<div class="story"><span class="tag">{E(lg.short)}</span>'
-            + (f'<a href="{E(s.url)}" target="_blank">{E(s.headline)}</a>' if s.url else f"<b>{E(s.headline)}</b>")
-            + (f'<div class="muted">{E(espn.day_label(s.published))}</div>' if s.published else "") + "</div>"
-            for lg, s in rest)
-        html_(f'<div class="card headlines"><h3>Headlines</h3>{items or "<span class=muted>None yet.</span>"}</div>')
+        html_(f'<div class="card headlines"><h3>Latest headlines</h3>{news_list_html(all_news, 6)}</div>')
+    shown = {s.headline for _, s in all_news[:6]} | {s.headline for s in mu_news[:3]}
 
-    # Manchester United feature box
+    # Manchester United feature box, with a written report
     mu_code, mu = find_united(data)
     if mu:
         mu_lg = espn.BY_CODE[mu_code]
         r = next(x for x in mu["rows"] if x.team == MAN_UTD)
         last = [m for m in mu["recent"] if m.finished and MAN_UTD in (m.home, m.away)]
         nxt = [m for m in mu["upcoming"] if MAN_UTD in (m.home, m.away)]
-        rows = mu["rows"]
-        down = [z for z in mu_lg.zones if z.kind == "down"][0]
-        safe = rows[down.start - 2]
-        if r.pos >= down.start:
-            gap = f"{safe.pts - r.pts} pts from safety"
-        else:
-            gap = f"{r.pts - rows[down.start - 1].pts} pts above the drop"
-        ord_ = lambda n: f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+        words = "".join(f"<p>{E(p)}</p>" for p in report.united_report(mu_lg, mu["rows"], mu["recent"], mu["upcoming"]))
         last_html = (match_line(last[-1]) + f'<div class="muted">{E(espn.day_label(last[-1].when))}</div>') if last else '<div class="muted">No recent result.</div>'
         next_html = (match_line(nxt[0], False) + f'<div class="muted">{E(espn.day_label(nxt[0].when))}</div>') if nxt else '<div class="muted">Next fixture not listed yet.</div>'
-        headline = (f'<div class="mu-news"><span class="tag">Latest</span><a href="{E(mu_news[0].url)}" target="_blank">{E(mu_news[0].headline)}</a></div>'
-                    if mu_news and mu_news[0].url else "")
+        mu_items = news_list_html([("Man Utd", s) for s in mu_news], 3)
         html_(f"""<div class="mufeature"><div class="mu-head"><span class="tag">Featured club</span>
 <span class="mu-title">MANCHESTER UNITED</span></div>
+<div class="mu-words">{words}</div>
 <div class="mu-grid">
- <div><h3>Position</h3><div class="big">{ord_(r.pos)}</div><div class="muted">{r.pts} pts from {r.played} · GD {r.gd:+d} · {E(gap)}</div>
+ <div><h3>Position</h3><div class="big">{report.ordinal(r.pos)}</div><div class="muted">{r.pts} pts from {r.played} · GD {r.gd:+d}</div>
    <div style="margin-top:10px">{form_html(r.form)}</div></div>
  <div><h3>Last result</h3>{last_html}</div>
  <div><h3>Next match</h3>{next_html}</div>
-</div>{headline}<div class="muted" style="margin-top:10px">More on the Manchester United tab, including the academy and loans.</div></div>""")
+</div><div class="mu-news"><h3>United news</h3>{mu_items}</div>
+<div class="muted" style="margin-top:10px">Academy, loans and more on the Manchester United tab.</div></div>""")
 
-    # League panels: the story, a compact table with coloured zones, and the latest scores
-    html_('<div class="section-title">Around the four leagues</div>')
+    # The news desk: each league's top stories
+    html_('<div class="section-title">The news desk</div>')
     cols = st.columns(2)
     for i, lg in enumerate(LEAGUES):
-        d = data[lg.code]
         with cols[i % 2]:
-            n = len(d["rows"])
-            down = [z for z in lg.zones if z.kind == "down"][0]
-            keep = set(range(1, [z for z in lg.zones if z.kind != "down"][-1].end + 2)) | set(range(down.start - 1, n + 1))
-            res = "".join(match_line(m, False) for m in last_round(d["recent"])[::-1][:6])
-            html_(f'<div class="card"><h3>{E(lg.name)}</h3><div style="margin-bottom:10px">{brief(lg, d)}</div>'
-                  f'{table_html(lg, d["rows"], keep, compact=True)}'
-                  f'<div class="day">Latest scores</div>{res or "<span class=muted>No recent games.</span>"}</div>')
+            items = [(lg.short, s) for s in data[lg.code]["news"] if s.headline not in shown]
+            html_(f'<div class="card"><h3>{E(lg.name)}</h3>{news_list_html(items, 4)}</div>')
 
+    # The buzz: transfer talk, managers, injuries
+    html_('<div class="section-title">The buzz</div>')
     a, b, c = st.columns(3)
-    news_only = [s for _, s in all_news]
-    with a:
-        html_('<div class="section-title">Manager news</div>' + stories_html(espn.tagged(news_only, espn.KEYWORDS_MANAGER)[:5]))
-    with b:
-        html_('<div class="section-title">Injury news</div>' + stories_html(espn.tagged(news_only, espn.KEYWORDS_INJURY)[:5]))
-    with c:
-        big = sorted([m for lg in LEAGUES for m in data[lg.code]["upcoming"][:3]], key=lambda m: m.when)[:8]
-        html_('<div class="section-title">Coming up</div>' + matches_by_day(big, False))
+    for col, title, words in ((a, "Transfer talk", espn.KEYWORDS_TRANSFER), (b, "Managers", espn.KEYWORDS_MANAGER),
+                              (c, "Injuries", espn.KEYWORDS_INJURY)):
+        with col:
+            hits = [(t, s) for t, s in all_news if espn.mentions(s, words)]
+            html_(f'<div class="card buzz"><h3>{title}</h3>{news_list_html(hits, 5)}</div>')
+
+    # The races, then the latest scores and what's coming up
+    html_('<div class="section-title">The races: promotion and relegation</div>')
+    cols = st.columns(2)
+    for i, lg in enumerate(LEAGUES):
+        with cols[i % 2]:
+            html_(race_card(lg, data[lg.code]))
+
+    html_('<div class="section-title">Latest scores</div>')
+    cols = st.columns(2)
+    for i, lg in enumerate(LEAGUES):
+        with cols[i % 2]:
+            res = "".join(match_line(m) for m in last_round(data[lg.code]["recent"])[::-1][:8])
+            html_(f'<div class="card"><h3>{E(lg.name)}</h3>{res or "<span class=muted>No recent games.</span>"}</div>')
+
+    html_('<div class="section-title">Coming up</div>')
+    big = sorted([m for lg in LEAGUES for m in data[lg.code]["upcoming"][:3]], key=lambda m: m.when)[:10]
+    html_(matches_by_day(big, False))
 
 # --- Manchester United
 with tabs[1]:
@@ -467,9 +574,20 @@ with tabs[1]:
                                               for k, v in stats)
               + f'</div><div class="muted" style="margin:-6px 0 12px">From {r.played} games: W{r.won} D{r.drawn} L{r.lost}</div>')
 
+        words = "".join(f"<p>{E(p)}</p>" for p in report.united_report(mu_lg, rows, mu["recent"], mu["upcoming"]))
+        html_(f'<div class="card red written-card"><h3>The United report</h3>{words}</div>')
+        goals = report.united_goals(mu["recent"])
+        league_goals = [(n, g) for n, t, g in mu["scorers"] if t == MAN_UTD]
+        sc_rows = "".join(f'<tr><td class="l"><b>{E(n)}</b></td><td class="pts">{g}</td></tr>' for n, g in goals[:8])
+        lg_line = (" League scoring chart: " + ", ".join(f"{E(n)} {g}" for n, g in league_goals) + ".") if league_goals else ""
+        if goals or league_goals:
+            html_(f'<div class="card"><h3>United scorers</h3>'
+                  + (f'<div class="tw"><table class="lt compact"><tr><th class="l">Last six weeks</th><th>Goals</th></tr>{sc_rows}</table></div>' if goals else "")
+                  + f'<p class="muted" style="margin-top:8px">{lg_line}</p></div>')
+
         left, right = st.columns([3, 2])
         with left:
-            html_("<h4>Results this season (latest first)</h4>")
+            html_("<h4>Recent results (latest first)</h4>")
             mine = [m for m in mu["recent"] if m.finished and MAN_UTD in (m.home, m.away)][::-1][:6]
             html_(matches_by_day(mine))
             html_("<h4>Coming up</h4>")
@@ -492,12 +610,20 @@ with tabs[1]:
                 with col:
                     html_(card(t["team"], E(t["latest"])))
             html_(card("First-team debuts", E(ac.get("debuts", ""))))
-            rows_html = "".join(
-                f'<tr><td class="l"><b>{E(l["player"])}</b>{" (" + str(l["age"]) + ")" if l.get("age") else ""}</td>'
-                f'<td class="l">{E(l["club"])}<div class="muted">{E(l["level"])}</div></td><td class="l">{E(l["status"])}</td></tr>'
+            u21 = ac.get("u21_table") or {}
+            if u21.get("rows"):
+                t_rows = "".join(
+                    f'<tr class="{"mu" if "Manchester United" in t else ""}"><td class="pos">{p}</td><td class="l">{E(t)}</td>'
+                    f'<td>{pl}</td><td class="pts">{pts}</td></tr>' for p, t, pl, pts in u21["rows"])
+                html_(f'<div class="card"><h3>{E(u21.get("title", "Under-21s table"))}</h3><div class="tw"><table class="lt compact">'
+                      f'<tr><th>#</th><th class="l">Team</th><th>P</th><th>Pts</th></tr>{t_rows}</table></div>'
+                      f'<p class="muted" style="margin-top:6px">{E(u21.get("note", ""))}</p></div>')
+            loans = "".join(
+                f'<div class="loan"><div class="who"><b>{E(l["player"])}</b>{" (" + str(l["age"]) + ")" if l.get("age") else ""}'
+                f'<span class="lvl">{E(l["level"])}</span></div><div class="club">{E(l["club"])}</div>'
+                f'<div class="how">{E(l["status"])}</div></div>'
                 for l in ac.get("loans", []))
-            html_('<h4>Out on loan</h4><table class="lt"><tr><th class="l">Player</th><th class="l">Club</th>'
-                  f'<th class="l">How it\'s going</th></tr>{rows_html}</table>')
+            html_(f'<h4>Out on loan</h4><div class="loans">{loans}</div>')
             html_(f'<p class="muted" style="margin-top:8px">Academy notes as of {E(ac.get("as_of", ""))}. {E(ac.get("note", ""))}</p>')
         academy_news = espn.tagged(mu_news, ("academy", "youth", "under-18", "under-21", "u18", "u21", "loan", "debut", "teenager", "prospect"))
         if academy_news:
@@ -510,7 +636,9 @@ for tab, lg in zip(tabs[2:], LEAGUES):
         if d["errors"]:
             st.warning("Some data couldn't be loaded just now: " + ", ".join(d["errors"]) + ". Try Refresh now.")
         html_(card("The story", brief(lg, d)))
-        t_table, t_res, t_fix, t_sc, t_news = st.tabs(["Table", "Results", "Fixtures", "Top scorers", "News"])
+        t_race, t_table, t_res, t_fix, t_sc, t_news = st.tabs(["Races", "Table", "Results", "Fixtures", "Top scorers", "News"])
+        with t_race:
+            html_(race_card(lg, d))
         with t_table:
             html_(legend_html(lg))
             html_(table_html(lg, d["rows"]))
