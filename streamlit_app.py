@@ -70,161 +70,174 @@ CACHE_TTL = 30 * 60  # data is re-fetched at most every 30 minutes
 # ------------------------------------------------------------------ styling
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"], .stMarkdown, .stTabs, button {{ font-family: 'Inter', system-ui, sans-serif; }}
-.block-container {{ padding-top: 1.2rem; max-width: 1200px; }}
-#MainMenu, footer {{ visibility: hidden; }}
-.hero {{ background: linear-gradient(120deg, {BLACK} 0%, #2a0a08 55%, {RED} 100%); color: #fff;
-  border-radius: 18px; padding: 24px 30px 16px 30px; border-bottom: 5px solid {GOLD}; margin-bottom: 18px; text-align: center; }}
-.hero .rule {{ height: 2px; background: {GOLD}; opacity: .85; margin: 0 auto; max-width: 760px; }}
-.hero h1 {{ font-size: 2.6rem; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; margin: 12px 0 10px 0; color: #fff; padding: 0; }}
-.hero .sub {{ color: {GOLD}; font-weight: 600; font-size: 1.0rem; letter-spacing: .4px; margin: 10px 0 12px 0; font-style: italic; }}
-.hero .meta {{ color: #eee; font-size: .82rem; text-transform: uppercase; letter-spacing: 1.2px;
-  border-top: 1px solid rgba(255,255,255,.25); padding-top: 9px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }}
-.card {{ background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
-  border: 1px solid #ececec; margin-bottom: 14px; }}
-.card h3 {{ font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; color: #666; margin: 0 0 8px 0; font-weight: 700; }}
-.card.red {{ background: {RED}; color: #fff; border: none; }}
-.card.red h3 {{ color: {GOLD}; }}
-.card.black {{ background: {BLACK}; color: #fff; border: none; }}
-.card.black h3 {{ color: {GOLD}; }}
-.big {{ font-size: 2.2rem; font-weight: 800; line-height: 1; }}
-.muted {{ color: #777; font-size: .85rem; }}
-.card.red .muted, .card.black .muted {{ color: #f1f1f1; opacity: .85; }}
-.score {{ font-size: 1.25rem; font-weight: 800; }}
-.scorers {{ font-size: .8rem; color: #666; margin-top: 2px; }}
-.card.red .scorers, .card.black .scorers {{ color: #f5f5f5; }}
-table.lt {{ width: 100%; border-collapse: separate; border-spacing: 0; font-size: .88rem; background: #fff;
-  border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.08); }}
-table.lt th {{ background: {BLACK}; color: #fff; font-weight: 600; padding: 9px 8px; text-align: center; font-size: .78rem;
-  text-transform: uppercase; letter-spacing: .5px; }}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,500&family=Inter:wght@400;500;600;700;800&display=swap');
+:root {{ --red: {RED}; --black: {BLACK}; --gold: {GOLD}; --rule: #E3E3E3; }}
+html, body, [class*="css"], .stMarkdown, .stTabs, button {{ font-family: 'Inter', system-ui, sans-serif; color: {BLACK}; }}
+.stApp {{ background: #FFFFFF; }}
+/* Hide Streamlit's own chrome so the masthead sits at the top */
+header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], .stAppDeployButton,
+#MainMenu, footer, [data-testid="stStatusWidget"] {{ display: none !important; visibility: hidden !important; height: 0 !important; }}
+.block-container {{ padding-top: 2.2rem; max-width: 1180px; }}
+.serif {{ font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }}
+
+/* Masthead: a broadsheet nameplate */
+.hero {{ background: #fff; text-align: center; padding: 0 0 6px; margin-bottom: 14px; border-top: 6px solid {RED}; }}
+.hero .top-rule {{ height: 1px; background: {BLACK}; margin-top: 10px; }}
+.hero h1 {{ font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: 3.1rem; letter-spacing: -.5px;
+  line-height: 1.05; color: {BLACK}; margin: 14px 0 8px; padding: 0; }}
+.hero .double {{ border-top: 3px solid {BLACK}; border-bottom: 1px solid {BLACK}; height: 4px; }}
+.hero .gold {{ height: 4px; background: {GOLD}; margin-top: 3px; }}
+.hero .sub {{ font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.15rem;
+  color: {BLACK}; margin: 10px 0 8px; }}
+.hero .meta {{ color: #333; font-size: .76rem; text-transform: uppercase; letter-spacing: 1.6px; font-weight: 600;
+  border-top: 1px solid {BLACK}; border-bottom: 1px solid {BLACK}; padding: 7px 4px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }}
+
+/* Cards: white, black text, solid United accents */
+.card {{ background: #fff; border: 1px solid var(--rule); border-top: 3px solid {BLACK}; border-radius: 4px; padding: 14px 16px; margin-bottom: 14px; }}
+.card h3 {{ font-size: .74rem; text-transform: uppercase; letter-spacing: 1.4px; color: {RED}; margin: 0 0 8px; font-weight: 800; }}
+.card.red, .card.black {{ border-top: 4px solid {RED}; }}
+.card.written-card {{ border: 2px solid {RED}; border-top: 6px solid {RED}; }}
+.card.written-card p {{ color: {BLACK}; font-size: 1.0rem; line-height: 1.6; margin: 0 0 8px; }}
+.card.buzz {{ border-top: 4px solid {GOLD}; }}
+.big {{ font-family: 'Playfair Display', Georgia, serif; font-size: 2.3rem; font-weight: 900; line-height: 1; color: {RED}; }}
+.muted {{ color: #555; font-size: .85rem; }}
+.score {{ font-size: 1.2rem; font-weight: 800; color: {BLACK}; }}
+.scorers {{ font-size: .78rem; color: #555; margin-top: 2px; }}
+.section-title {{ font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 800; color: {BLACK};
+  margin: 22px 0 12px; padding-bottom: 6px; border-bottom: 3px solid {BLACK}; position: relative; }}
+.section-title::after {{ content: ""; position: absolute; left: 0; bottom: -6px; width: 72px; height: 3px; background: {RED}; }}
+
+/* Tables */
+table.lt {{ width: 100%; border-collapse: collapse; font-size: .88rem; background: #fff; border: 1px solid var(--rule); }}
+table.lt th {{ background: {BLACK}; color: #fff; font-weight: 600; padding: 8px 8px; text-align: center; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .6px; border-bottom: 3px solid {GOLD}; }}
 table.lt th.l, table.lt td.l {{ text-align: left; }}
-table.lt td {{ padding: 7px 8px; text-align: center; border-bottom: 1px solid #f0f0f0; }}
-table.lt td.pos {{ font-weight: 700; width: 42px; }}
+table.lt td {{ padding: 7px 8px; text-align: center; border-bottom: 1px solid #EFEFEF; color: {BLACK}; }}
+table.lt td.pos {{ font-weight: 700; width: 40px; }}
 table.lt td.pts {{ font-weight: 800; }}
 table.lt img {{ width: 20px; height: 20px; vertical-align: middle; margin-right: 8px; object-fit: contain; }}
 tr.mu td {{ font-weight: 800; }}
 tr.mu td.l {{ color: {RED}; }}
-.pill {{ display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 5px; color: #fff;
-  font-size: .7rem; font-weight: 700; margin-right: 2px; text-align: center; }}
-.W {{ background: #1A7F37; }} .D {{ background: #8A8A8A; }} .L {{ background: #C8102E; }}
-.legend span {{ display: inline-block; margin-right: 16px; font-size: .82rem; color: #444; }}
-.legend i {{ display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }}
-.fx {{ display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }}
+table.lt.compact, table.lt.race {{ font-size: .84rem; }}
+table.lt td.gap {{ color: #999; padding: 2px; font-size: .7rem; }}
+table.lt td.gap-c {{ font-weight: 700; }}
+table.lt td.frm {{ white-space: nowrap; }}
+table.lt.race tr.line td {{ border-bottom: 2px solid {RED}; }}
+.pill {{ display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 3px; color: #fff;
+  font-size: .68rem; font-weight: 700; margin-right: 2px; text-align: center; }}
+.W {{ background: #1A7F37; }} .D {{ background: #8A8A8A; }} .L {{ background: {RED}; }}
+.legend span {{ display: inline-block; margin-right: 16px; font-size: .8rem; color: #333; }}
+.legend i {{ display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }}
+
+/* Matches */
+.fx {{ display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #EFEFEF; }}
 .fx:last-child {{ border-bottom: none; }}
 .fx .t {{ flex: 1; }} .fx .t.r {{ text-align: right; }}
 .fx .mid {{ width: 120px; text-align: center; font-weight: 800; }}
-.fx .time {{ font-weight: 600; font-size: .85rem; color: {RED}; }}
-.day {{ font-size: .75rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 1px; margin: 14px 0 4px; }}
-.story {{ padding: 10px 0; border-bottom: 1px solid #f0f0f0; }}
-.story:last-child {{ border-bottom: none; }}
-.story a {{ color: {BLACK}; font-weight: 700; text-decoration: none; }}
-.story a:hover {{ color: {RED}; }}
-.tag {{ display: inline-block; background: {GOLD}; color: {BLACK}; font-size: .68rem; font-weight: 800; padding: 2px 7px;
-  border-radius: 999px; margin-right: 6px; text-transform: uppercase; }}
-.stTabs [data-baseweb="tab-list"] {{ gap: 4px; }}
-.stTabs [data-baseweb="tab"] {{ background: #fff; border-radius: 10px 10px 0 0; padding: 8px 16px; font-weight: 600; }}
-.stTabs [aria-selected="true"] {{ background: {RED}; color: #fff !important; }}
+.fx .time {{ font-weight: 700; font-size: .84rem; color: {RED}; }}
+.fx .time .ct {{ color: #555; font-weight: 500; font-size: .76rem; }}
+.day {{ font-size: .72rem; font-weight: 800; color: {BLACK}; text-transform: uppercase; letter-spacing: 1.2px; margin: 14px 0 4px;
+  padding-bottom: 3px; border-bottom: 2px solid {GOLD}; display: inline-block; }}
 
-.feature {{ border-radius: 18px; min-height: 340px; padding: 28px; color: #fff; background-size: cover;
-  background-position: center; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 14px;
-  box-shadow: 0 6px 18px rgba(0,0,0,.18); border-bottom: 5px solid {RED}; }}
-.feature h2 {{ color: #fff; font-size: 2.0rem; font-weight: 800; line-height: 1.15; margin: 10px 0 8px; }}
-.feature p {{ color: #eee; font-size: 1.0rem; margin: 0 0 12px; max-width: 720px; }}
-.feature a.more {{ color: {GOLD}; font-weight: 700; text-decoration: none; }}
-.card.headlines {{ min-height: 340px; }}
-.mufeature {{ background: linear-gradient(120deg, {RED} 0%, #a3170e 55%, {BLACK} 100%); color: #fff; border-radius: 18px;
-  padding: 22px 24px; margin: 4px 0 18px; border-left: 8px solid {GOLD}; box-shadow: 0 6px 18px rgba(218,41,28,.25); }}
-.mu-head {{ display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }}
-.mu-title {{ font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }}
-.mu-grid {{ display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 18px; }}
-.mu-grid > div {{ background: rgba(0,0,0,.22); border-radius: 12px; padding: 14px; }}
-.mu-grid h3 {{ font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: {GOLD}; margin: 0 0 8px; }}
-.mufeature .fx {{ border-bottom: none; padding: 4px 0; }}
-.mufeature .muted, .mufeature .scorers {{ color: #f3f3f3; }}
-.mufeature .fx .time {{ color: {GOLD}; }}
-.mufeature b {{ color: #fff; }}
-.mu-news {{ margin-top: 14px; }} .mu-news a {{ color: #fff; font-weight: 700; text-decoration: none; }}
-.section-title {{ font-size: 1.05rem; font-weight: 800; margin: 10px 0 10px; padding-left: 10px; border-left: 5px solid {RED}; }}
-table.lt.compact {{ box-shadow: none; border: 1px solid #eee; font-size: .82rem; }}
-table.lt td.gap {{ color: #aaa; padding: 2px; font-size: .7rem; }}
-.nm-short {{ display: none; }}
-.feature.written {{ background: linear-gradient(150deg, {BLACK} 0%, #2a0a08 60%, {RED} 100%); justify-content: flex-start;
-  min-height: 0; border-bottom: 5px solid {GOLD}; }}
-.feature.written p {{ color: #f2f2f2; font-size: 1.02rem; line-height: 1.55; max-width: none; margin: 0 0 10px; }}
-.feature.written p:first-of-type::first-letter {{ font-size: 2.6rem; font-weight: 800; float: left; line-height: .9; margin: 4px 8px 0 0; color: {GOLD}; }}
-.byline {{ color: {GOLD}; font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-top: 4px; }}
-.story img.thumb {{ float: right; width: 84px; height: 56px; object-fit: cover; border-radius: 8px; margin: 2px 0 6px 10px; }}
+/* Stories */
+.story {{ padding: 10px 0; border-bottom: 1px solid #EFEFEF; }}
+.story:last-child {{ border-bottom: none; }}
+.story a, .story b {{ font-family: 'Playfair Display', Georgia, serif; color: {BLACK}; font-weight: 700; font-size: 1.02rem;
+  text-decoration: none; line-height: 1.3; }}
+.story a:hover {{ color: {RED}; text-decoration: underline; }}
+.story img.thumb {{ float: right; width: 84px; height: 56px; object-fit: cover; margin: 2px 0 6px 10px; }}
 .story::after {{ content: ""; display: block; clear: both; }}
-.mu-words p {{ color: #fff; font-size: 1.0rem; line-height: 1.5; margin: 0 0 8px; }}
+.tag {{ display: inline-block; background: {GOLD}; color: {BLACK}; font-size: .64rem; font-weight: 800; padding: 2px 7px;
+  margin-right: 6px; text-transform: uppercase; letter-spacing: .6px; vertical-align: 2px; }}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {{ gap: 2px; border-bottom: 3px solid {BLACK}; }}
+.stTabs [data-baseweb="tab"] {{ background: #fff; padding: 8px 16px; font-weight: 700; color: {BLACK}; border-radius: 0; }}
+.stTabs [aria-selected="true"] {{ background: {RED}; color: #fff !important; }}
+.stTabs [data-baseweb="tab-highlight"] {{ background: {GOLD}; }}
+
+/* The lead story */
+.feature {{ background: #fff; border: 2px solid {BLACK}; border-top: 6px solid {RED}; padding: 22px 24px 18px; margin-bottom: 14px; }}
+.feature img.lead-img {{ width: 100%; max-height: 300px; object-fit: cover; margin: 6px 0 12px; }}
+.feature h2 {{ font-family: 'Playfair Display', Georgia, serif; color: {BLACK}; font-size: 2.3rem; font-weight: 800;
+  line-height: 1.12; margin: 10px 0 12px; }}
+.feature p {{ color: {BLACK}; font-size: 1.04rem; line-height: 1.65; margin: 0 0 10px; }}
+.feature.written p:first-of-type::first-letter {{ font-family: 'Playfair Display', Georgia, serif; font-size: 3.2rem; font-weight: 900;
+  float: left; line-height: .85; margin: 6px 8px 0 0; color: {RED}; }}
+.feature a.more {{ color: {RED}; font-weight: 700; text-decoration: none; }}
+.byline {{ color: #555; font-size: .72rem; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; margin-top: 8px;
+  padding-top: 8px; border-top: 1px solid var(--rule); }}
+.card.headlines {{ min-height: 0; }}
+
+/* Manchester United box */
+.mufeature {{ background: #fff; border: 2px solid {RED}; margin: 6px 0 18px; }}
+.mu-head {{ background: {RED}; padding: 10px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 4px solid {GOLD}; }}
+.mu-title {{ font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; font-weight: 900; color: #fff; letter-spacing: .5px; }}
+.mu-body {{ padding: 16px 18px; }}
+.mu-words p {{ color: {BLACK}; font-size: 1.0rem; line-height: 1.6; margin: 0 0 8px; }}
 .mu-words {{ margin-bottom: 14px; }}
-.mu-news h3 {{ font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: {GOLD}; margin: 6px 0 4px; }}
-.mu-news .story {{ border-bottom: 1px solid rgba(255,255,255,.18); }}
-.mu-news .story a {{ color: #fff; }}
-.race-head {{ display: flex; justify-content: space-between; align-items: baseline; }}
-.race-head .left {{ font-size: .78rem; font-weight: 700; color: {RED}; }}
-.race-title {{ font-weight: 800; font-size: .92rem; margin: 12px 0 2px; }}
-p.take {{ font-size: .9rem; color: #333; margin: 2px 0 8px; line-height: 1.45; }}
-table.lt.race {{ box-shadow: none; border: 1px solid #eee; font-size: .84rem; }}
-table.lt.race tr.line td {{ border-bottom: 3px dashed {RED}; }}
-table.lt td.gap-c {{ font-weight: 700; color: #444; }}
-table.lt td.frm {{ white-space: nowrap; }}
-.card.buzz {{ border-top: 4px solid {GOLD}; }}
-.card.red.written-card p {{ color: #fff; font-size: 1.0rem; line-height: 1.5; margin: 0 0 8px; }}
-.loans {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }}
-.loan {{ background: #fff; border: 1px solid #ececec; border-left: 5px solid {RED}; border-radius: 12px; padding: 10px 12px; }}
-.loan .lvl {{ float: right; background: {BLACK}; color: {GOLD}; font-size: .66rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }}
-.loan .club {{ color: {RED}; font-weight: 700; font-size: .85rem; margin: 2px 0 4px; }}
-.loan .how {{ font-size: .85rem; color: #444; }}
-@media (max-width: 900px) {{ .loans {{ grid-template-columns: 1fr 1fr; }} }}
-@media (max-width: 640px) {{ .loans {{ grid-template-columns: 1fr; }} }}
-.tw {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
-.fx .time .ct {{ color: #666; font-weight: 500; font-size: .78rem; }}
-.mufeature .fx .time .ct {{ color: #f3f3f3; }}
+.mu-grid {{ display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 14px; }}
+.mu-grid > div {{ background: #fff; border: 1px solid var(--rule); border-top: 3px solid {BLACK}; padding: 12px 14px; }}
+.mu-grid h3, .mu-news h3 {{ font-size: .72rem; text-transform: uppercase; letter-spacing: 1.4px; color: {RED}; margin: 0 0 8px; font-weight: 800; }}
+.mufeature .fx {{ border-bottom: none; padding: 4px 0; }}
+.mu-news {{ margin-top: 16px; }}
+
+/* United tab, races, academy */
 .stats {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }}
-.stat {{ background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #ececec; border-top: 4px solid {RED}; }}
-.stat .k {{ font-size: .72rem; text-transform: uppercase; letter-spacing: .8px; color: #666; font-weight: 700; }}
-.stat .v {{ font-size: 1.6rem; font-weight: 800; color: {BLACK}; margin-top: 2px; }}
-@media (max-width: 900px) {{ .mu-grid {{ grid-template-columns: 1fr; }} .feature h2 {{ font-size: 1.5rem; }} .feature {{ min-height: 260px; }} }}
+.stat {{ background: #fff; border: 1px solid var(--rule); border-top: 4px solid {RED}; padding: 12px 14px; }}
+.stat .k {{ font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: #555; font-weight: 700; }}
+.stat .v {{ font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; font-weight: 900; color: {BLACK}; margin-top: 2px; }}
+.race-head {{ display: flex; justify-content: space-between; align-items: baseline; }}
+.race-head .left {{ font-size: .74rem; font-weight: 800; color: {BLACK}; background: {GOLD}; padding: 2px 8px; }}
+.race-title {{ font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 1.08rem; margin: 14px 0 2px; }}
+p.take {{ font-size: .92rem; color: {BLACK}; margin: 2px 0 8px; line-height: 1.5; }}
+.loans {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }}
+.loan {{ background: #fff; border: 1px solid var(--rule); border-left: 5px solid {RED}; padding: 10px 12px; }}
+.loan .lvl {{ float: right; background: {GOLD}; color: {BLACK}; font-size: .64rem; font-weight: 800; padding: 2px 7px; text-transform: uppercase; }}
+.loan .club {{ color: {RED}; font-weight: 700; font-size: .85rem; margin: 2px 0 4px; }}
+.loan .how {{ font-size: .86rem; color: {BLACK}; }}
+.nm-short {{ display: none; }}
+.tw {{ width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
+h4 {{ font-family: 'Playfair Display', Georgia, serif; font-weight: 800; }}
+
+@media (max-width: 900px) {{ .mu-grid {{ grid-template-columns: 1fr; }} .loans {{ grid-template-columns: 1fr 1fr; }}
+  .feature h2 {{ font-size: 1.8rem; }} }}
 @media (max-width: 640px) {{
-  .block-container {{ padding: .6rem .7rem 2rem .7rem !important; }}
-  .hero {{ padding: 16px 14px 10px; border-radius: 14px; margin-bottom: 12px; }}
-  .hero h1 {{ font-size: 1.55rem; margin: 8px 0 6px; }}
-  .hero .sub {{ font-size: .85rem; margin: 6px 0 8px; }}
-  .hero .meta {{ justify-content: center; font-size: .72rem; letter-spacing: .8px; }}
+  .block-container {{ padding: 3.4rem .8rem 2rem .8rem !important; }}
+  .hero h1 {{ font-size: 1.9rem; margin: 10px 0 6px; }}
+  .hero .sub {{ font-size: .98rem; }}
+  .hero .meta {{ justify-content: center; font-size: .68rem; letter-spacing: 1px; }}
   .hide-sm {{ display: none !important; }}
   .nm-full {{ display: none; }} .nm-short {{ display: inline; }}
-  .card {{ padding: 12px 12px; border-radius: 12px; margin-bottom: 10px; }}
-  .card.headlines {{ min-height: 0; }}
-  .feature {{ min-height: 0; padding: 18px 16px; border-radius: 14px; }}
-  .feature h2 {{ font-size: 1.3rem; margin: 8px 0 6px; }}
-  .feature p {{ font-size: .9rem; }}
-  .mufeature {{ padding: 14px 12px; border-radius: 14px; border-left-width: 6px; }}
-  .mu-title {{ font-size: 1.1rem; }}
-  .mu-grid {{ gap: 10px; }} .mu-grid > div {{ padding: 10px 12px; }}
-  .big {{ font-size: 1.7rem; }}
+  .card {{ padding: 12px 12px; margin-bottom: 10px; }}
+  .feature {{ padding: 16px 14px 12px; }}
+  .feature h2 {{ font-size: 1.45rem; }}
+  .feature p {{ font-size: .96rem; }}
+  .feature.written p:first-of-type::first-letter {{ font-size: 2.5rem; }}
+  .mu-head {{ padding: 8px 12px; }} .mu-title {{ font-size: 1.15rem; }}
+  .mu-body {{ padding: 12px 12px; }}
+  .mu-words p {{ font-size: .95rem; }}
+  .big {{ font-size: 1.8rem; }}
   .stats {{ grid-template-columns: 1fr 1fr; gap: 8px; }}
-  .stat .v {{ font-size: 1.3rem; }}
+  .stat .v {{ font-size: 1.4rem; }}
+  .loans {{ grid-template-columns: 1fr; }}
+  .section-title {{ font-size: 1.2rem; margin-top: 18px; }}
   table.lt {{ font-size: .8rem; }}
-  table.lt th {{ padding: 7px 4px; font-size: .68rem; }}
+  table.lt th {{ padding: 7px 4px; font-size: .64rem; }}
   table.lt td {{ padding: 7px 4px; }}
-  table.lt td.pos {{ width: 30px; }}
+  table.lt td.pos {{ width: 28px; }}
   table.lt img {{ width: 16px; height: 16px; margin-right: 5px; }}
-  .fx {{ padding: 8px 0; gap: 6px; }}
+  table.lt td.frm .pill {{ width: 15px; height: 15px; line-height: 15px; font-size: .56rem; margin-right: 1px; }}
+  .fx {{ gap: 6px; }}
   .fx .t {{ font-size: .86rem; min-width: 0; }}
   .fx .mid {{ width: 72px; flex: 0 0 72px; }}
   .fx .time {{ font-size: .74rem; }} .fx .time .ct {{ font-size: .7rem; }}
   .score {{ font-size: 1.05rem; }}
   .scorers {{ font-size: .7rem; }}
-  .legend span {{ margin-right: 10px; font-size: .74rem; }}
-  .section-title {{ font-size: .98rem; }}
-  .feature.written p {{ font-size: .95rem; }}
-  .feature.written p:first-of-type::first-letter {{ font-size: 2.1rem; }}
+  .story a, .story b {{ font-size: .96rem; }}
   .story img.thumb {{ width: 68px; height: 46px; }}
-  .mu-words p {{ font-size: .93rem; }}
-  table.lt.race {{ font-size: .78rem; }}
-  table.lt td.frm .pill {{ width: 15px; height: 15px; line-height: 15px; font-size: .58rem; margin-right: 1px; border-radius: 3px; }}
-  p.take {{ font-size: .86rem; }}
+  p.take {{ font-size: .88rem; }}
+  .legend span {{ margin-right: 10px; font-size: .72rem; }}
   .stTabs [data-baseweb="tab-list"] {{ overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }}
   .stTabs [data-baseweb="tab"] {{ padding: 10px 14px; min-height: 44px; font-size: .9rem; white-space: nowrap; flex: 0 0 auto; }}
 }}
@@ -456,9 +469,9 @@ with st.spinner("Fetching the latest from all four leagues..."):
     data = {lg.code: load_league(lg.code) for lg in LEAGUES}
     mu_news = load_united_news()
 
-html_(f"""<div class="hero"><div class="rule"></div>
+html_(f"""<div class="hero"><div class="top-rule"></div>
 <h1>The English Soccer Daily Report</h1>
-<div class="rule"></div>
+<div class="double"></div><div class="gold"></div>
 <div class="sub">Prepared expressly for Sir Thomas White</div>
 <div class="meta"><span>{E(now_ct.strftime('%A, %B %-d, %Y'))}</span><span class="hide-sm">Premier League · Championship · League One · League Two</span></div></div>""")
 
@@ -486,11 +499,10 @@ with tabs[0]:
             html_(written_html(lead))
         elif all_news:
             tag, s = all_news[0]
-            bg = (f"background-image: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,.88) 100%), url('{E(s.image)}');"
-                  if s.image else "")
+            img = f'<img class="lead-img" src="{E(s.image)}" alt="">' if s.image else ""
             link = f'<a class="more" href="{E(s.url)}" target="_blank">Read the full story</a>' if s.url else ""
-            html_(f'<div class="feature" style="{bg}"><span class="tag">Top story · {E(tag)}</span>'
-                  f'<h2>{E(s.headline)}</h2><p>{E(s.summary)}</p>{link}</div>')
+            html_(f'<div class="feature"><span class="tag">Top story · {E(tag)}</span>'
+                  f'<h2>{E(s.headline)}</h2>{img}<p>{E(s.summary)}</p>{link}</div>')
         else:
             html_(card("Top story", "No stories available right now."))
     with top_r:
@@ -509,15 +521,15 @@ with tabs[0]:
         next_html = (match_line(nxt[0], False) + f'<div class="muted">{E(espn.day_label(nxt[0].when))}</div>') if nxt else '<div class="muted">Next fixture not listed yet.</div>'
         mu_items = news_list_html([("Man Utd", s) for s in mu_news], 3)
         html_(f"""<div class="mufeature"><div class="mu-head"><span class="tag">Featured club</span>
-<span class="mu-title">MANCHESTER UNITED</span></div>
-<div class="mu-words">{words}</div>
+<span class="mu-title">Manchester United</span></div>
+<div class="mu-body"><div class="mu-words">{words}</div>
 <div class="mu-grid">
  <div><h3>Position</h3><div class="big">{report.ordinal(r.pos)}</div><div class="muted">{r.pts} pts from {r.played} · GD {r.gd:+d}</div>
    <div style="margin-top:10px">{form_html(r.form)}</div></div>
  <div><h3>Last result</h3>{last_html}</div>
  <div><h3>Next match</h3>{next_html}</div>
 </div><div class="mu-news"><h3>United news</h3>{mu_items}</div>
-<div class="muted" style="margin-top:10px">Academy, loans and more on the Manchester United tab.</div></div>""")
+<div class="muted" style="margin-top:10px">Academy, loans and more on the Manchester United tab.</div></div></div>""")
 
     # The news desk: each league's top stories
     html_('<div class="section-title">The news desk</div>')
@@ -575,7 +587,7 @@ with tabs[1]:
               + f'</div><div class="muted" style="margin:-6px 0 12px">From {r.played} games: W{r.won} D{r.drawn} L{r.lost}</div>')
 
         words = "".join(f"<p>{E(p)}</p>" for p in report.united_report(mu_lg, rows, mu["recent"], mu["upcoming"]))
-        html_(f'<div class="card red written-card"><h3>The United report</h3>{words}</div>')
+        html_(f'<div class="card written-card"><h3>The United report</h3>{words}</div>')
         goals = report.united_goals(mu["recent"])
         league_goals = [(n, g) for n, t, g in mu["scorers"] if t == MAN_UTD]
         sc_rows = "".join(f'<tr><td class="l"><b>{E(n)}</b></td><td class="pts">{g}</td></tr>' for n, g in goals[:8])
